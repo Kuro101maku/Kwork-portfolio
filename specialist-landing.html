@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мария Соколова — частные консультации и разборы</title>
+<meta name="description" content="Помогаю навести порядок в задачах и процессах: понятный формат, честные сроки и запись онлайн.">
+<style>
+:root{
+  --bg:#f6f5f2; --surface:#ffffff; --line:#e2dfd7;
+  --text:#1c1b18; --muted:#636058;
+  --accent:#1f6e5c; --accent-hover:#175547; --error:#c24135;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+a{color:inherit;text-decoration:none}
+
+header{position:sticky;top:0;z-index:10;background:rgba(246,245,242,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font-weight:700;letter-spacing:.01em}
+nav{display:flex;gap:24px;color:var(--muted);font-size:15px}
+nav a:hover{color:var(--text)}
+
+.btn{display:inline-block;border:1px solid var(--accent);background:var(--accent);color:#fff;font:600 15px/1 inherit;padding:13px 20px;border-radius:8px;cursor:pointer;text-align:center;transition:background .2s}
+.btn:hover{background:var(--accent-hover)}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--accent)}
+.btn:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.hero{padding:96px 0 80px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.12;letter-spacing:-.02em;max-width:780px}
+.hero p{margin:20px 0 32px;max-width:540px;color:var(--muted);font-size:18px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(24px,3.6vw,34px);line-height:1.2;margin-bottom:32px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px}
+.num{color:var(--accent);font-weight:700;font-size:13px;margin-bottom:14px}
+
+.price{font-size:28px;font-weight:700;margin:16px 0}
+.card ul{list-style:none;margin-bottom:24px;flex:1}
+.card li{padding:8px 0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.card.featured{border-color:var(--accent)}
+
+.faq{display:grid;gap:12px;max-width:760px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+summary{cursor:pointer;font-weight:600;list-style:none}
+details p{margin-top:10px;color:var(--muted);font-size:15px}
+
+.form-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:44px;align-items:start}
+.form-grid > div p{color:var(--muted)}
+form{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px}
+.field{margin-bottom:16px}
+label{display:block;font-size:14px;margin-bottom:6px}
+input,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--text);font:inherit;padding:11px 13px}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--accent);outline:none}
+[aria-invalid="true"]{border-color:var(--error)!important}
+.err{color:var(--error);font-size:13px;margin-top:4px}
+form .btn{width:100%}
+
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:14px}
+
+.toast{position:fixed;right:20px;bottom:20px;z-index:20;width:min(360px,calc(100% - 40px));display:flex;gap:12px;background:var(--surface);border:1px solid var(--accent);border-radius:12px;padding:16px;box-shadow:0 12px 32px rgba(0,0,0,.14);opacity:0;visibility:hidden;transform:translateY(12px);transition:.25s}
+.toast.show{opacity:1;visibility:visible;transform:none}
+.toast.fail{border-color:var(--error)}
+.toast .icon{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-weight:700}
+.toast.fail .icon{background:var(--error)}
+.toast p{font-size:14px;color:var(--muted)}
+.toast button{margin-left:auto;background:none;border:0;color:var(--muted);font-size:20px;cursor:pointer}
+
+@media (max-width:860px){
+  .grid,.form-grid{grid-template-columns:1fr}
+  nav{display:none}
+  .hero{padding-top:64px;padding-bottom:56px}
+}
+@media (max-width:480px){
+  .actions .btn{width:100%}
+  .card,form{padding:20px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a href="#top" class="logo">Соколова · Консультации</a>
+    <nav>
+      <a href="#format">Формат</a>
+      <a href="#packages">Пакеты</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#request">Запись</a>
+    </nav>
+    <a href="#request" class="btn">Записаться</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <h1>Разберём задачу по шагам и соберём чёткий план действий</h1>
+    <p>Индивидуальные встречи в формате диалога: без воды, общих фраз и навязанных допуслуг.</p>
+    <div class="actions">
+      <a href="#request" class="btn">Записаться на встречу</a>
+      <a href="#packages" class="btn ghost">Посмотреть пакеты</a>
+    </div>
+  </div>
+
+  <section id="format">
+    <div class="wrap">
+      <h2>Как проходит работа</h2>
+      <div class="grid">
+        <article class="card"><div class="num">01</div><h3>Короткий бриф</h3><p>Перед встречей вы заполняете анкету, чтобы мы не тратили время на базовые вводные.</p></article>
+        <article class="card"><div class="num">02</div><h3>Практический разбор</h3><p>Находим узкие места, разбираем варианты решений и фиксируем приоритеты.</p></article>
+        <article class="card"><div class="num">03</div><h3>Конспект и шаги</h3><p>После созвона вы получаете краткое резюме с контрольными точками на ближайшие недели.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="packages">
+    <div class="wrap">
+      <h2>Пакеты</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Разовый разбор</h3><p>Для точечного вопроса</p>
+          <div class="price">3 500 ₽</div>
+          <ul><li>Встреча 60 минут онлайн</li><li>Разбор вашей ситуации</li><li>Список первых шагов</li></ul>
+          <a href="#request" class="btn ghost" data-plan="Разовый разбор">Выбрать пакет</a>
+        </article>
+        <article class="card featured">
+          <h3>Глубокая сессия</h3><p>Для комплексной задачи</p>
+          <div class="price">6 500 ₽</div>
+          <ul><li>Встреча 90 минут онлайн</li><li>Подготовка к сессии</li><li>Письменный конспект итогов</li></ul>
+          <a href="#request" class="btn" data-plan="Глубокая сессия">Выбрать пакет</a>
+        </article>
+        <article class="card">
+          <h3>Сопровождение</h3><p>Поддержка в процессе</p>
+          <div class="price">14 000 ₽</div>
+          <ul><li>Три встречи по 60 минут</li><li>Проверка промежуточных шагов</li><li>Связь в мессенджере</li></ul>
+          <a href="#request" class="btn ghost" data-plan="Сопровождение">Выбрать пакет</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Частые вопросы</h2>
+      <div class="faq">
+        <details><summary>Как быстро можно подобрать удобное время?</summary><p>Обычно ближайшие свободные окна появляются в течение 1–2 рабочих дней.</p></details>
+        <details><summary>Что делать, если задача ещё до конца не сформулирована?</summary><p>Ничего страшного — достаточно описать ситуацию своими словами в форме ниже, остальное уточним на старте.</p></details>
+        <details><summary>Можно ли перенести встречу?</summary><p>Да, предупредите минимум за 12 часов, и мы подберём другое время.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="request">
+    <div class="wrap form-grid">
+      <div>
+        <h2>Заявка на встречу</h2>
+        <p>Оставьте имя, удобный контакт и пару слов о задаче — напишу и предложу варианты времени.</p>
+      </div>
+      <form id="form" novalidate>
+        <div class="field">
+          <label for="name">Имя</label>
+          <input id="name" name="name" required aria-describedby="name-err">
+          <div class="err" id="name-err"></div>
+        </div>
+        <div class="field">
+          <label for="contact">Контакт (Telegram, телефон или почта)</label>
+          <input id="contact" name="contact" required aria-describedby="contact-err">
+          <div class="err" id="contact-err"></div>
+        </div>
+        <div class="field">
+          <label for="task">Задача</label>
+          <textarea id="task" name="task" required aria-describedby="task-err"></textarea>
+          <div class="err" id="task-err"></div>
+        </div>
+        <button class="btn" type="submit">Отправить заявку</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© <span id="year"></span> Соколова · Консультации</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <div class="icon" id="toast-icon">✓</div>
+  <div><strong id="toast-title"></strong><p id="toast-text"></p></div>
+  <button type="button" id="toast-close" aria-label="Закрыть">×</button>
+</div>
+
+<script>
+const FORM_ENDPOINT = '';
+const form = document.getElementById('form');
+const toast = document.getElementById('toast');
+const button = form.querySelector('button');
+let timer;
+document.getElementById('year').textContent = new Date().getFullYear();
+
+function showToast(ok, title, text) {
+  clearTimeout(timer);
+  toast.classList.toggle('fail', !ok);
+  document.getElementById('toast-icon').textContent = ok ? '✓' : '!';
+  document.getElementById('toast-title').textContent = title;
+  document.getElementById('toast-text').textContent = text;
+  toast.classList.add('show');
+  timer = setTimeout(() => toast.classList.remove('show'), 6000);
+}
+document.getElementById('toast-close').onclick = () => toast.classList.remove('show');
+
+function check(field) {
+  const empty = !field.value.trim();
+  field.setAttribute('aria-invalid', empty);
+  document.getElementById(field.id + '-err').textContent = empty ? 'Заполните это поле' : '';
+  return !empty;
+}
+
+const fields = [...form.querySelectorAll('input, textarea')];
+fields.forEach(f => f.addEventListener('input', () => {
+  if (f.getAttribute('aria-invalid') === 'true') check(f);
+}));
+
+document.querySelectorAll('[data-plan]').forEach(link => link.addEventListener('click', () => {
+  const task = form.elements.task;
+  if (!task.value.trim() || task.value.startsWith('Интересует пакет')) {
+    task.value = `Интересует пакет «${link.dataset.plan}». `;
+    check(task);
+  }
+}));
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const invalid = fields.filter(f => !check(f));
+  if (invalid.length) { invalid[0].focus(); return; }
+  button.disabled = true;
+  button.textContent = 'Отправляем…';
+  try {
+    if (FORM_ENDPOINT) {
+      const res = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+      if (!res.ok) throw new Error(res.status);
+    } else {
+      await new Promise(r => setTimeout(r, 700));
+    }
+    form.reset();
+    showToast(true, 'Заявка отправлена', 'Спасибо! Свяжусь с вами в ближайшее время.');
+  } catch {
+    showToast(false, 'Ошибка отправки', 'Проверьте соединение и попробуйте снова.');
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Отправить заявку';
+  }
+});
+</script>
+</body>
+</html>
