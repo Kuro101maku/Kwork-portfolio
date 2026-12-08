@@ -5,11 +5,11 @@
 ## Работы в репозитории
 
 - **Лендинг веб-студии (тёмная тема)** — `site-landing.html`  
-  Демо: https://kuro101maku.github.io/Kwork-portfolio/site-landing.html  
+  [Открыть демо](https://kuro101maku.github.io/Kwork-portfolio/site-landing.html)  
   Одностраничный сайт с первым экраном, этапами работы, сеткой тарифов, автоподстановкой выбранного пакета в форму заявки, валидацией полей и уведомлением об отправке.
 
 - **Сайт-визитка специалиста (светлая тема)** — `specialist-landing.html`  
-  Демо: https://kuro101maku.github.io/Kwork-portfolio/specialist-landing.html  
+  [Открыть демо](https://kuro101maku.github.io/Kwork-portfolio/specialist-landing.html)  
   Минималистичная посадочная страница для частного специалиста/эксперта: формат работы, пакеты услуг, блок частых вопросов (FAQ) и форма записи с проверкой ввода.
 
 ## Условия работы
