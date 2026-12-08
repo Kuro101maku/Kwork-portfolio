@@ -90,7 +90,6 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
   *{transition:none!important}
 }
 
-/* фон: строки «кода» за тёмным стеклом */
 #code-bg{position:fixed;left:0;top:0;width:calc(100% + 40px);height:calc(100vh + 120px);z-index:-2;pointer-events:none;animation:drift 80s ease-in-out infinite alternate}
 @keyframes drift{from{transform:translate(0,0)}to{transform:translate(-32px,-40px)}}
 .glass{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 80% 0%,rgba(124,77,255,.28),transparent 60%),linear-gradient(160deg,rgba(19,15,31,.3),rgba(19,15,31,.65))}
@@ -202,8 +201,7 @@ input,textarea{background:rgba(19,15,31,.75)}
 </div>
 
 <script>
-// Адрес обработчика заявок (свой сервер или сервис форм).
-// Пока пусто — демо-режим: заявка никуда не отправляется.
+  
 const FORM_ENDPOINT = '';
 
 const form = document.getElementById('form');
@@ -272,7 +270,6 @@ form.addEventListener('submit', async e => {
   }
 });
 
-// Фон рисуется один раз: вместо букв — штрихи, похожие на строки кода
 const canvas = document.getElementById('code-bg');
 function drawCode() {
   const w = canvas.clientWidth, h = canvas.clientHeight;
