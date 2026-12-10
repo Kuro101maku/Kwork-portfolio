@@ -18,13 +18,14 @@
         <span class="brand-dot" aria-hidden="true"></span>
         <span>Kuro101maku · Portfolio</span>
       </a>
-
+      
       <nav class="nav-links" aria-label="Разделы портфолио">
-        <a class="nav-link" href="../index.html">Сайты и лендинги</a>
+        <a class="nav-link" href="../index.html">Главная</a>
+        <a class="nav-link" href="../sites/index.html">Сайты и лендинги</a>
         <a class="nav-link is-active" href="./index.html" aria-current="page">Telegram-боты</a>
       </nav>
     </header>
-
+    
     <main class="main-content">
       <!-- Заголовок и переключатель кейсов -->
       <section class="hero-block">
@@ -77,8 +78,10 @@
             <!-- Панель переключения роли (активна для Кейса 03) -->
             <div id="tg-role-bar" class="tg-role-bar" hidden></div>
 
-            <!-- Лента сообщений -->
-            <div id="tg-messages" class="tg-messages" aria-live="polite"></div>
+            <!-- Отдельный слой для фона чата + прокручиваемая лента -->
+            <div class="tg-chat-stage">
+              <div id="tg-messages" class="tg-messages" aria-live="polite"></div>
+            </div>
 
             <!-- Нижняя Reply-клавиатура (быстрые варианты) -->
             <div id="tg-reply-keyboard" class="tg-reply-keyboard" hidden></div>
