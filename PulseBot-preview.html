@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10151d">
+<title>PulseBot — рабочие процессы в Telegram</title>
+<meta name="description" content="PulseBot превращает сообщения, заявки и события в понятные рабочие процессы прямо в Telegram.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{
+  --bg:#10151d;--panel:#171f2a;--panel2:#1d2835;--line:#2a3746;
+  --ink:#f0f3ed;--muted:#9aa7b4;--lime:#d6f36a;--lime-ink:#18200b;
+  --blue:#8bb8ff;--red:#ff8d78;--mono:"DM Mono",monospace;
+  --sans:"Manrope",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+.eyebrow{font:12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--lime)}
+header{height:76px;position:sticky;top:0;z-index:30;background:rgba(16,21,29,.88);backdrop-filter:blur(18px);border-bottom:1px solid rgba(154,167,180,.14)}
+.bar{height:100%;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:800;letter-spacing:-.06em}
+.brand-mark{width:30px;height:30px;border-radius:9px;background:var(--lime);display:grid;place-items:center;color:var(--lime-ink);font:600 17px var(--mono);box-shadow:0 0 28px #d6f34422}
+.brand span:last-child{color:var(--lime)}
+nav{display:flex;align-items:center;gap:30px;color:var(--muted);font-size:13px}
+nav a{transition:color .2s}
+nav a:hover{color:var(--ink)}
+.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 18px;border:1px solid var(--lime);border-radius:5px;background:var(--lime);color:var(--lime-ink);font-size:13px;font-weight:800;transition:transform .2s,background .2s,border-color .2s}
+.nav-cta:hover,.btn:hover{transform:translateY(-2px);background:#e4ff8c}
+.btn.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.secondary:hover{border-color:var(--lime);background:#d6f36a0c}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--lime);outline-offset:4px}
+.menu-toggle{display:none;background:none;border:1px solid var(--line);color:var(--ink);width:42px;height:42px;border-radius:5px;font-size:20px}
+.hero{min-height:680px;padding:92px 0 90px;display:grid;grid-template-columns:1.03fr .97fr;align-items:center;gap:52px;position:relative}
+.hero:before{content:"";position:absolute;width:520px;height:520px;border:1px solid #d6f36a12;border-radius:50%;right:2%;top:8%;pointer-events:none}
+.hero-copy{position:relative;z-index:1}
+.hero h1{font-size:clamp(42px,6vw,76px);line-height:1.02;letter-spacing:-.075em;margin:22px 0 24px;max-width:680px}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero-copy>p{max-width:500px;color:var(--muted);font-size:17px;line-height:1.8}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.micro-note{display:flex;align-items:center;gap:10px;margin-top:28px;color:var(--muted);font:11px var(--mono)}
+.pulse-dot{width:7px;height:7px;background:var(--lime);border-radius:50%;box-shadow:0 0 0 5px #d6f36a18;animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px #d6f36a00}}
+.console{position:relative;z-index:1;background:#151e29;border:1px solid #344252;border-radius:10px;padding:14px;box-shadow:0 30px 90px #0007;transform:perspective(1100px) rotateY(-5deg) rotateX(2deg);animation:consoleFloat 7s ease-in-out infinite}
+@keyframes consoleFloat{50%{transform:perspective(1100px) rotateY(-2deg) rotateX(1deg) translateY(-9px)}}
+.console-top{height:32px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:0 3px 12px;color:var(--muted);font:10px var(--mono)}
+.window-dots{display:flex;gap:5px}.window-dots i{width:6px;height:6px;border-radius:50%;background:#536170}
+.window-dots i:first-child{background:#ff8d78}.window-dots i:nth-child(2){background:#e9c66a}.window-dots i:nth-child(3){background:#a9d96b}
+.console-body{display:grid;grid-template-columns:112px 1fr;min-height:350px}
+.console-side{border-right:1px solid var(--line);padding:18px 12px 0 2px}
+.side-label{font:9px var(--mono);color:#718092;margin:0 0 12px}
+.side-item{font-size:10px;color:var(--muted);padding:8px 7px;border-radius:4px;margin:3px 0}
+.side-item.active{background:#d6f36a15;color:var(--lime)}
+.chat{padding:19px 12px 8px 18px}
+.chat-head{display:flex;align-items:center;gap:10px;padding-bottom:15px;border-bottom:1px solid var(--line)}
+.bot-avatar{width:31px;height:31px;border-radius:9px;background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;font:14px var(--mono)}
+.chat-head strong{font-size:11px;display:block}.chat-head small{color:var(--muted);font:9px var(--mono)}
+.chat-time{text-align:right;margin:16px 0 9px;color:#6f7d8c;font:9px var(--mono)}
+.message{max-width:90%;padding:10px 12px;border-radius:7px;font-size:10px;line-height:1.55;margin:8px 0}
+.message.in{background:#263442;color:#dfe7eb;border:1px solid #344554}
+.message.out{margin-left:auto;background:#d6f36a;color:#202a11}
+.message .tiny{display:block;margin-top:5px;opacity:.65;font:8px var(--mono)}
+.chat-input{margin-top:17px;border:1px solid #354352;border-radius:5px;padding:10px;color:#788696;font-size:9px;display:flex;justify-content:space-between}
+.chat-input b{color:var(--lime);font:12px var(--mono)}
+.float-label{position:absolute;background:#202b37;border:1px solid #3b4a58;padding:10px 13px;border-radius:5px;font:9px var(--mono);box-shadow:0 10px 30px #0005}
+.float-label.one{right:-17px;top:18%;animation:labelDrift 5s ease-in-out infinite}
+.float-label.two{left:-25px;bottom:11%;animation:labelDrift 6s ease-in-out infinite reverse}
+.float-label b{color:var(--lime);font-weight:500}
+@keyframes labelDrift{50%{transform:translateY(-7px)}}
+.section{padding:108px 0;border-top:1px solid #ffffff12}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:35px;margin-bottom:44px}
+.section h2{font-size:clamp(30px,4vw,48px);line-height:1.08;letter-spacing:-.06em;margin:12px 0 0}
+.section-head>p{max-width:370px;color:var(--muted);font-size:14px;margin:0}
+.scenario-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}
+.scenario{padding:28px;min-height:250px;border-right:1px solid var(--line);position:relative;overflow:hidden;transition:background .25s}
+.scenario:last-child{border-right:0}
+.scenario:hover{background:#d6f36a08}
+.scenario-no{font:11px var(--mono);color:var(--lime)}
+.scenario-icon{width:42px;height:42px;margin:28px 0 19px;border:1px solid #455364;border-radius:9px;display:grid;place-items:center;color:var(--lime);font-size:19px}
+.scenario h3{font-size:18px;margin:0 0 9px;letter-spacing:-.03em}
+.scenario p{font-size:13px;color:var(--muted);margin:0;max-width:280px}
+.scenario:after{content:"";position:absolute;width:100px;height:100px;border:1px solid #d6f36a16;border-radius:50%;right:-48px;bottom:-55px;transition:transform .4s}
+.scenario:hover:after{transform:scale(1.8)}
+.workflow{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:center}
+.workflow-copy p{color:var(--muted);max-width:390px}
+.workflow-list{border-top:1px solid var(--line)}
+.workflow-row{display:grid;grid-template-columns:55px 1fr auto;gap:18px;align-items:center;padding:21px 0;border-bottom:1px solid var(--line)}
+.workflow-row .n{color:var(--lime);font:12px var(--mono)}
+.workflow-row strong{font-size:14px}.workflow-row small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.workflow-row .arrow{color:var(--lime);font-size:19px;transition:transform .2s}
+.workflow-row:hover .arrow{transform:translateX(5px)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.plan{border:1px solid var(--line);padding:28px;display:flex;flex-direction:column;min-height:380px;background:#141b24}
+.plan.featured{border-color:var(--lime);background:linear-gradient(160deg,#d6f36a0b,transparent 65%)}
+.plan-label{font:10px var(--mono);color:var(--lime);text-transform:uppercase;letter-spacing:.1em}
+.plan h3{font-size:21px;margin:17px 0 6px}
+.plan>p{color:var(--muted);font-size:13px;margin:0}
+.plan-price{font-size:32px;font-weight:800;letter-spacing:-.06em;margin:27px 0 19px}
+.plan-price small{font-size:12px;font-weight:500;letter-spacing:0;color:var(--muted)}
+.plan ul{list-style:none;padding:0;margin:0 0 28px;flex:1}
+.plan li{padding:8px 0;border-top:1px solid var(--line);font-size:12px;color:#c1cbd2}
+.plan li:before{content:"＋";color:var(--lime);margin-right:9px}
+.plan .btn{width:100%}
+.form-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:start}
+.form-copy h2{margin:12px 0 18px}
+.form-copy p{color:var(--muted);font-size:14px;max-width:360px}
+.form-aside{margin-top:32px;border-left:2px solid var(--lime);padding:5px 0 5px 16px;color:#bac5cb;font-size:12px}
+form{border:1px solid var(--line);background:#151e28;padding:30px}
+.field{margin-bottom:18px}
+label{display:block;font-size:12px;margin-bottom:7px;color:#c5d0d7}
+input,textarea{width:100%;background:#101720;border:1px solid #344251;color:var(--ink);padding:13px 14px;border-radius:4px;outline:none;font-size:13px;transition:border-color .2s}
+input:focus,textarea:focus{border-color:var(--lime)}
+textarea{min-height:112px;resize:vertical}
+.err{font-size:11px;color:var(--red);min-height:16px;margin-top:4px}
+[aria-invalid="true"]{border-color:var(--red)!important}
+form .btn{width:100%;border:0}
+.form-note{font-size:10px;color:#788696;margin:13px 0 0;text-align:center}
+.toast{position:fixed;right:22px;bottom:22px;z-index:50;width:min(380px,calc(100% - 36px));padding:16px 18px;background:#202b36;border:1px solid var(--lime);box-shadow:0 15px 55px #0009;display:flex;gap:12px;align-items:flex-start;opacity:0;visibility:hidden;transform:translateY(12px);transition:.25s}
+.toast.show{opacity:1;visibility:visible;transform:none}.toast.fail{border-color:var(--red)}
+.toast-icon{color:var(--lime);font:18px var(--mono)}.toast.fail .toast-icon{color:var(--red)}
+.toast strong{font-size:12px}.toast p{margin:3px 0 0;color:var(--muted);font-size:11px}
+.toast button{margin-left:auto;background:none;border:0;color:var(--muted);font-size:20px;cursor:pointer}
+footer{border-top:1px solid #ffffff18;padding:27px 0;color:#7f8c99;font-size:11px}
+.footer-row{display:flex;justify-content:space-between;gap:20px;align-items:center}
+.footer-brand{font-weight:800;color:var(--ink);font-size:14px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr;gap:50px;padding-top:72px}.hero-copy{max-width:720px}
+ .console{width:min(620px,100%);margin:auto;transform:none!important;animation:none}
+ .hero:before{right:10%;top:36%}
+ .workflow,.form-layout{grid-template-columns:1fr;gap:35px}
+ .section{padding:80px 0}
+}
+@media(max-width:680px){
+ .wrap{width:min(100% - 32px,1160px)}
+ header{height:68px}.menu-toggle{display:block}
+ nav{display:none;position:absolute;top:67px;left:0;right:0;padding:18px 22px 22px;background:#141c26;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}
+ nav.open{display:flex}nav a{padding:12px 0;border-bottom:1px solid #ffffff10}
+ .nav-cta{display:none}
+ .hero{padding:64px 0 72px;min-height:0}.hero h1{font-size:clamp(42px,13vw,64px)}
+ .hero-copy>p{font-size:15px}.hero-actions .btn{width:100%}
+ .console-body{grid-template-columns:83px 1fr;min-height:300px}
+ .console-side{padding-right:7px}.side-item{font-size:9px;padding:7px 4px}
+ .chat{padding:15px 5px 5px 10px}.message{font-size:9px}
+ .float-label.one{right:-5px;top:-22px}.float-label.two{left:-5px;bottom:-24px}
+ .section{padding:70px 0}.section-head{display:block}.section-head>p{margin-top:18px}
+ .scenario-grid,.plans{grid-template-columns:1fr}
+ .scenario{min-height:0;border-right:0;border-bottom:1px solid var(--line);padding:23px}
+ .scenario:last-child{border-bottom:0}.scenario-icon{margin:18px 0 12px}
+ .plan{min-height:0}.plan ul{margin-bottom:22px}
+ .workflow-row{grid-template-columns:35px 1fr auto;gap:10px}
+ form{padding:21px}
+ .footer-row{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .reveal{opacity:1;transform:none}
+}
+
+/* PULSEBOT — live operations / telemetry environment */
+body{position:relative;isolation:isolate;background-color:#10151d;background-image:radial-gradient(ellipse at 76% 9%,rgba(92,133,166,.16),transparent 38%),radial-gradient(ellipse at 9% 58%,rgba(214,243,106,.055),transparent 34%),linear-gradient(180deg,#10151d 0%,#111923 48%,#0d131b 100%)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.72;background-image:linear-gradient(rgba(139,184,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(139,184,255,.055) 1px,transparent 1px),linear-gradient(rgba(139,184,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(139,184,255,.022) 1px,transparent 1px);background-size:64px 64px,64px 64px,16px 16px,16px 16px;mask-image:linear-gradient(to bottom,black,transparent 92%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.24;background:repeating-linear-gradient(0deg,transparent 0 5px,rgba(255,255,255,.018) 6px,transparent 7px),radial-gradient(ellipse at 80% 25%,transparent 0 18%,rgba(139,184,255,.12) 18.1% 18.2%,transparent 18.3% 25%,rgba(139,184,255,.07) 25.1% 25.2%,transparent 25.3%);}
+header{background:rgba(16,21,29,.88);border-bottom:1px solid rgba(139,184,255,.2)}
+.section{position:relative}.section::before{content:"";position:absolute;left:max(24px,calc((100vw - 1180px)/2));top:0;width:44px;height:1px;background:var(--lime);opacity:.8}
+@media(prefers-reduced-motion:reduce){body::before,body::after{opacity:.4}}
+
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="#top" aria-label="PulseBot — на главную"><span class="brand-mark">P.</span><span>pulse<span>bot</span></span></a>
+  <nav id="main-nav" aria-label="Основное меню">
+   <a href="#scenarios">Возможности</a><a href="#workflow">Как устроено</a><a href="#plans">Решения</a><a href="#request">Контакт</a>
+  </nav>
+  <a class="nav-cta" href="#request">Подобрать решение <span>↗</span></a>
+  <button class="menu-toggle" id="menu-toggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+ </div>
+</header>
+<main id="top">
+ <div class="wrap hero">
+  <div class="hero-copy">
+   <div class="eyebrow">AUTOMATION / TELEGRAM</div>
+   <h1>Меньше ручной работы.<br><em>Больше контроля.</em></h1>
+   <p>PulseBot собирает обращения, следит за событиями и передаёт важное команде — прямо в Telegram. Без ещё одной панели, которую придётся открывать.</p>
+   <div class="hero-actions"><a class="btn" href="#request">Найти свой сценарий <span>↗</span></a><a class="btn secondary" href="#scenarios">Изучить возможности</a></div>
+   <div class="micro-note"><span class="pulse-dot"></span> СИСТЕМА ГОТОВА К РАБОТЕ <span>·</span> 24/7</div>
+  </div>
+  <div class="console" aria-label="Демонстрация диалога с PulseBot">
+   <div class="console-top"><span class="window-dots"><i></i><i></i><i></i></span><span>LIVE WORKSPACE / DEMO 01</span><span>● CONNECTED</span></div>
+   <div class="console-body">
+    <aside class="console-side"><p class="side-label">WORKSPACE</p><div class="side-item active">▣ Обзор</div><div class="side-item">↳ Заявки</div><div class="side-item">◷ События</div><div class="side-item">⚙ Настройки</div><p class="side-label" style="margin-top:24px">CHANNELS</p><div class="side-item">● Telegram</div><div class="side-item">● Команда</div></aside>
+    <div class="chat">
+     <div class="chat-head"><div class="bot-avatar">P</div><div><strong>PulseBot Assistant</strong><small>автоматизация активна</small></div></div>
+     <div class="chat-time">СЕГОДНЯ, 10:42</div>
+     <div class="message in">Новая заявка с сайта. Нужна консультация по интеграции.<span class="tiny">SOURCE: WEB FORM · #1048</span></div>
+     <div class="message out">Принято. Передал обращение менеджеру и добавил в очередь.<span class="tiny">DELIVERED ✓✓</span></div>
+     <div class="message in">Статус задачи изменён: готово к проверке.<span class="tiny">EVENT WATCHER · 10:44</span></div>
+     <div class="message out">Уведомление отправлено команде.<span class="tiny">DELIVERED ✓✓</span></div>
+     <div class="chat-input"><span>Сообщение PulseBot…</span><b>↗</b></div>
+    </div>
+   </div>
+   <div class="float-label one"><b>+1</b> новое обращение</div>
+   <div class="float-label two">STATUS <b>● ACTIVE</b></div>
+  </div>
+ </div>
+
+ <section class="section" id="scenarios">
+  <div class="wrap">
+   <div class="section-head reveal"><div><div class="eyebrow">01 / WHAT IT DOES</div><h2>Три задачи.<br>Один понятный поток.</h2></div><p>PulseBot не пытается заменить все ваши инструменты. Он убирает повторяющиеся действия и доставляет нужную информацию туда, где команда уже работает.</p></div>
+   <div class="scenario-grid reveal">
+    <article class="scenario"><div class="scenario-no">01 — INTAKE</div><div class="scenario-icon">↳</div><h3>Сбор обращений</h3><p>Пошаговые анкеты, проверка ответов и передача структурированной заявки ответственному.</p></article>
+    <article class="scenario"><div class="scenario-no">02 — MONITORING</div><div class="scenario-icon">⌁</div><h3>Мониторинг событий</h3><p>Отслеживание статусов и изменений с уведомлениями только тогда, когда это действительно важно.</p></article>
+    <article class="scenario"><div class="scenario-no">03 — HANDOFF</div><div class="scenario-icon">⇢</div><h3>Передача команде</h3><p>Роли, маршрутизация сообщений и понятная история действий вместо потерянных переписок.</p></article>
+   </div>
+  </div>
+ </section>
+
+ <section class="section" id="workflow">
+  <div class="wrap workflow">
+   <div class="workflow-copy reveal"><div class="eyebrow">02 / WORKFLOW</div><h2>От события<br>до действия.</h2><p>Настраиваем логику вокруг реального процесса: что запускает сценарий, кто получает результат и что происходит дальше.</p></div>
+   <div class="workflow-list reveal">
+    <div class="workflow-row"><span class="n">01</span><div><strong>Получаем событие</strong><small>Форма, команда или изменение статуса</small></div><span class="arrow">↗</span></div>
+    <div class="workflow-row"><span class="n">02</span><div><strong>Проверяем данные</strong><small>Условия, обязательные поля и ветвления</small></div><span class="arrow">↗</span></div>
+    <div class="workflow-row"><span class="n">03</span><div><strong>Передаём результат</strong><small>Личное сообщение, рабочая группа или журнал</small></div><span class="arrow">↗</span></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="section" id="plans">
+  <div class="wrap">
+   <div class="section-head reveal"><div><div class="eyebrow">03 / SOLUTIONS</div><h2>Подходящий масштаб<br>для каждой задачи.</h2></div><p>Выберите отправную точку. Состав сценария и интеграции уточняются до запуска — без скрытых пунктов.</p></div>
+   <div class="plans reveal">
+    <article class="plan"><div class="plan-label">01 / SIMPLE</div><h3>Старт</h3><p>Один процесс без сложных связей.</p><div class="plan-price">от 4 900 ₽</div><ul><li>Один сценарий до 5 шагов</li><li>Передача заявок в Telegram</li><li>Базовая проверка данных</li><li>Инструкция для команды</li></ul><a class="btn secondary" href="#request" data-plan="Старт">Выбрать решение ↗</a></article>
+    <article class="plan featured"><div class="plan-label">02 / TEAM · POPULAR</div><h3>Команда</h3><p>Для регулярных рабочих процессов.</p><div class="plan-price">от 9 800 ₽</div><ul><li>Несколько ветвей сценария</li><li>Роли и маршрутизация</li><li>Уведомления о событиях</li><li>Тестирование и запуск</li></ul><a class="btn" href="#request" data-plan="Команда">Выбрать решение ↗</a></article>
+    <article class="plan"><div class="plan-label">03 / CUSTOM</div><h3>Интеграция</h3><p>Нестандартная логика и внешние сервисы.</p><div class="plan-price">по задаче</div><ul><li>Интеграции с API и таблицами</li><li>Гибкие права доступа</li><li>Журнал событий</li><li>Сопровождение запуска</li></ul><a class="btn secondary" href="#request" data-plan="Интеграция">Обсудить задачу ↗</a></article>
+   </div>
+  </div>
+ </section>
+
+ <section class="section" id="request">
+  <div class="wrap form-layout">
+   <div class="form-copy reveal"><div class="eyebrow">04 / LET'S TALK</div><h2>Опишите процесс.<br>Остальное разложим.</h2><p>Расскажите, что сейчас приходится делать вручную. Команда PulseBot поможет определить, какой сценарий автоматизации подойдёт.</p><div class="form-aside">Демонстрационный проект. Форма работает в режиме предпросмотра и не отправляет данные на сервер.</div></div>
+   <form id="form" class="reveal" novalidate>
+    <div class="field"><label for="name">Как к вам обращаться</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-err" placeholder="Имя"><div class="err" id="name-err"></div></div>
+    <div class="field"><label for="contact">Контакт для ответа</label><input id="contact" name="contact" required aria-describedby="contact-err" placeholder="@username или email"><div class="err" id="contact-err"></div></div>
+    <div class="field"><label for="task">Что хочется автоматизировать?</label><textarea id="task" name="task" required aria-describedby="task-err" placeholder="Опишите текущий процесс и желаемый результат…"></textarea><div class="err" id="task-err"></div></div>
+    <button class="btn" type="submit">Проверить заявку <span>↗</span></button>
+    <p class="form-note">В демо-режиме данные остаются в этом окне и никуда не отправляются.</p>
+   </form>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap footer-row"><div><span class="footer-brand">pulsebot.</span> <span>© <span id="year"></span> PulseBot Systems</span></div><span>DEMO PROJECT / CONCEPT BRAND</span></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-icon" id="toast-icon">✓</span><div><strong id="toast-title"></strong><p id="toast-text"></p></div><button type="button" id="toast-close" aria-label="Закрыть уведомление">×</button></div>
+<script>
+const form=document.getElementById('form');
+const toast=document.getElementById('toast');
+const fields=[...form.querySelectorAll('input,textarea')];
+const button=form.querySelector('button[type="submit"]');
+let toastTimer;
+document.getElementById('year').textContent=new Date().getFullYear();
+
+function notify(ok,title,message){
+ clearTimeout(toastTimer);
+ toast.classList.toggle('fail',!ok);
+ document.getElementById('toast-icon').textContent=ok?'✓':'!';
+ document.getElementById('toast-title').textContent=title;
+ document.getElementById('toast-text').textContent=message;
+ toast.classList.add('show');
+ toastTimer=setTimeout(()=>toast.classList.remove('show'),6500);
+}
+document.getElementById('toast-close').addEventListener('click',()=>toast.classList.remove('show'));
+
+function validate(field){
+ const valid=field.value.trim().length>0;
+ field.setAttribute('aria-invalid',String(!valid));
+ document.getElementById(field.id+'-err').textContent=valid?'':'Заполните это поле.';
+ return valid;
+}
+fields.forEach(field=>field.addEventListener('input',()=>{if(field.getAttribute('aria-invalid')==='true')validate(field)}));
+
+document.querySelectorAll('[data-plan]').forEach(link=>{
+ link.addEventListener('click',()=>{
+  const task=form.elements.task;
+  const prefix='Выбран вариант: ';
+  if(!task.value.trim()||task.value.startsWith(prefix)){
+   task.value=prefix+link.dataset.plan+'. ';
+   validate(task);
+  }
+ });
+});
+
+form.addEventListener('submit',event=>{
+ event.preventDefault();
+ const invalid=fields.filter(field=>!validate(field));
+ if(invalid.length){invalid[0].focus();return}
+ button.disabled=true;
+ button.textContent='Проверяем…';
+ window.setTimeout(()=>{
+  button.disabled=false;
+  button.innerHTML='Проверить заявку <span>↗</span>';
+  notify(true,'Демо-заявка заполнена','Поля проверены. В реальном проекте здесь будет подключена отправка на сервер.');
+ },350);
+});
+
+const menuButton=document.getElementById('menu-toggle');
+const nav=document.getElementById('main-nav');
+menuButton.addEventListener('click',()=>{
+ const opened=nav.classList.toggle('open');
+ menuButton.setAttribute('aria-expanded',String(opened));
+ menuButton.setAttribute('aria-label',opened?'Закрыть меню':'Открыть меню');
+ menuButton.textContent=opened?'×':'☰';
+});
+nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
+ nav.classList.remove('open');menuButton.setAttribute('aria-expanded','false');
+ menuButton.setAttribute('aria-label','Открыть меню');menuButton.textContent='☰';
+}));
+
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}
+ });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
