@@ -1,0 +1,1844 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c0d">
+  <title>VÉLOCITY — Automotive Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap"
+    rel="stylesheet"
+  >
+  <style>
+    :root {
+      --bg: #0b0c0d;
+      --panel: #121416;
+      --paper: #e8e6e0;
+      --muted: #92948f;
+      --line: rgba(232, 230, 224, .16);
+      --acid: #d5f36a;
+      --red: #d95d46;
+      --mono: 'DM Mono', monospace;
+      --sans: 'Manrope', sans-serif;
+      --serif: 'Playfair Display', serif;
+      --pad: clamp(20px, 4.2vw, 72px);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--paper);
+      font-family: var(--sans);
+      overflow-x: hidden;
+    }
+
+    body:before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      opacity: .15;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E");
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .mono {
+      font: 11px var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .accent {
+      color: var(--acid);
+    }
+
+    .wrap {
+      padding-inline: var(--pad);
+    }
+
+    .topline {
+      height: 34px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-inline: var(--pad);
+      color: #9b9c96;
+    }
+
+    .topline span:last-child {
+      color: var(--acid);
+    }
+
+    .header {
+      height: 82px;
+      padding-inline: var(--pad);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      z-index: 30;
+      background: rgba(11, 12, 13, .88);
+      backdrop-filter: blur(16px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: .16em;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--acid);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--acid);
+      font: 11px var(--mono);
+    }
+
+    .header-mid {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .header-mid a {
+      font-size: 11px;
+      color: #b8b9b2;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      transition: .25s;
+    }
+
+    .header-mid a:hover {
+      color: var(--acid);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .call {
+      font: 11px var(--mono);
+      color: var(--acid);
+    }
+
+    .menu-trigger {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      border: 1px solid var(--line);
+      background: none;
+      padding: 12px 15px;
+      font: 10px var(--mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .hamb {
+      width: 17px;
+      display: grid;
+      gap: 5px;
+    }
+
+    .hamb i {
+      height: 1px;
+      background: var(--paper);
+      display: block;
+      transition: .3s;
+    }
+
+    .menu-trigger:hover {
+      border-color: var(--acid);
+    }
+
+    /* Боковая навигация по разделам и полноэкранное меню */
+    .side-index {
+      position: fixed;
+      left: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 17px;
+      mix-blend-mode: difference;
+    }
+
+    .side-index a {
+      font: 9px var(--mono);
+      color: #a6a7a0;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      letter-spacing: .12em;
+      position: relative;
+      padding: 5px 0;
+    }
+
+    .side-index a:before {
+      content: "";
+      position: absolute;
+      right: -8px;
+      top: 0;
+      height: 0;
+      width: 1px;
+      background: var(--acid);
+      transition: .3s;
+    }
+
+    .side-index a.active {
+      color: var(--acid);
+    }
+
+    .side-index a.active:before {
+      height: 100%;
+    }
+
+    .menu-overlay {
+      position: fixed;
+      inset: 0;
+      background: #d5f36a;
+      color: #111;
+      z-index: 60;
+      display: grid;
+      grid-template-columns: 1fr 32%;
+      clip-path: inset(0 0 100% 0);
+      transition: clip-path .75s cubic-bezier(.76, 0, .24, 1);
+      padding: 9vh var(--pad);
+    }
+
+    .menu-overlay.open {
+      clip-path: inset(0);
+    }
+
+    .menu-close {
+      position: absolute;
+      right: var(--pad);
+      top: 34px;
+      background: none;
+      border: 1px solid rgba(0, 0, 0, .3);
+      padding: 12px 18px;
+      color: #111;
+      font: 10px var(--mono);
+    }
+
+    .menu-links {
+      align-self: center;
+      display: grid;
+      gap: 5px;
+    }
+
+    .menu-links a {
+      font-size: clamp(38px, 7vw, 100px);
+      font-weight: 800;
+      letter-spacing: -.07em;
+      line-height: .98;
+      transition: padding .3s;
+    }
+
+    .menu-links a:hover {
+      padding-left: 24px;
+      font-family: var(--serif);
+      font-style: italic;
+    }
+
+    .menu-meta {
+      align-self: end;
+      border-left: 1px solid rgba(0, 0, 0, .25);
+      padding-left: 28px;
+      font: 11px var(--mono);
+      line-height: 2.1;
+    }
+
+    .menu-meta b {
+      display: block;
+      font: 500 24px var(--serif);
+      margin-bottom: 16px;
+    }
+
+    .hero {
+      min-height: calc(100svh - 116px);
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1.12fr;
+      align-items: stretch;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-copy {
+      padding:
+        clamp(60px, 9vw, 145px)
+        3vw
+        clamp(70px, 9vw, 130px)
+        var(--pad);
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--acid);
+      margin-bottom: 34px;
+    }
+
+    .eyebrow:before {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: var(--acid);
+    }
+
+    .hero h1 {
+      font-size: clamp(54px, 8.3vw, 130px);
+      letter-spacing: -.095em;
+      line-height: .83;
+      margin: 0 0 34px;
+      font-weight: 600;
+    }
+
+    .hero h1 em {
+      font-family: var(--serif);
+      font-weight: 500;
+      letter-spacing: -.08em;
+    }
+
+    .hero-desc {
+      max-width: 360px;
+      color: #a7a8a1;
+      font-size: 13px;
+      line-height: 1.9;
+      margin: 0 0 38px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .btn-acid {
+      background: var(--acid);
+      color: #111;
+      border: 0;
+      padding: 17px 22px;
+      font: 11px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      transition: .25s;
+    }
+
+    .btn-acid:hover {
+      background: #efffb0;
+      transform: translateY(-3px);
+    }
+
+    .text-link {
+      font: 10px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 600px;
+      overflow: hidden;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: saturate(.78);
+      animation: heroIn 1.3s ease both;
+    }
+
+    .hero-visual:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, var(--bg) 0%, transparent 32%),
+        linear-gradient(0deg, rgba(0, 0, 0, .5), transparent 45%);
+    }
+
+    .hero-stamp {
+      position: absolute;
+      z-index: 2;
+      right: 7%;
+      top: 11%;
+      width: 100px;
+      height: 100px;
+      border: 1px solid rgba(232, 230, 224, .55);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      font: 9px var(--mono);
+      letter-spacing: .1em;
+      transform: rotate(12deg);
+    }
+
+    .hero-stamp:after {
+      content: "✳";
+      position: absolute;
+      font-size: 22px;
+      color: var(--acid);
+    }
+
+    .hero-caption {
+      position: absolute;
+      z-index: 3;
+      bottom: 30px;
+      right: var(--pad);
+      display: flex;
+      gap: 22px;
+      align-items: end;
+      font: 10px var(--mono);
+      color: #c2c2bb;
+    }
+
+    .hero-caption strong {
+      font: 500 20px var(--serif);
+      display: block;
+      color: white;
+    }
+
+    .hero-index {
+      position: absolute;
+      left: var(--pad);
+      bottom: 30px;
+      z-index: 3;
+      font: 10px var(--mono);
+      color: #9b9c96;
+    }
+
+    .ticker {
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+      padding: 17px 0;
+      color: var(--acid);
+      white-space: nowrap;
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      gap: 42px;
+      animation: marquee 28s linear infinite;
+      font: 10px var(--mono);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .ticker-track span:after {
+      content: "✳";
+      padding-left: 42px;
+      color: var(--paper);
+    }
+
+    .section {
+      padding: clamp(90px, 12vw, 170px) var(--pad);
+      position: relative;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 30px;
+      margin-bottom: 55px;
+    }
+
+    .section-no {
+      font: 11px var(--mono);
+      color: var(--acid);
+      margin-bottom: 20px;
+    }
+
+    .section h2 {
+      font-size: clamp(42px, 6.2vw, 88px);
+      line-height: .92;
+      letter-spacing: -.075em;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .section h2 em {
+      font-family: var(--serif);
+      font-weight: 500;
+    }
+
+    .section-intro {
+      max-width: 270px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+
+    .filter {
+      border: 1px solid var(--line);
+      background: transparent;
+      padding: 10px 15px;
+      font: 10px var(--mono);
+      color: #a9aaa3;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .filter.active,
+    .filter:hover {
+      background: var(--acid);
+      color: #111;
+      border-color: var(--acid);
+    }
+
+    .cars-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .car-card {
+      background: #121416;
+      border: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+      min-width: 0;
+      transition: border .3s, transform .4s;
+    }
+
+    .car-card:nth-child(1) {
+      grid-column: span 7;
+    }
+
+    .car-card:nth-child(2) {
+      grid-column: span 5;
+      margin-top: 90px;
+    }
+
+    .car-card:nth-child(3) {
+      grid-column: span 5;
+    }
+
+    .car-card:nth-child(4) {
+      grid-column: span 7;
+      margin-top: 80px;
+    }
+
+    .car-card:nth-child(5) {
+      grid-column: span 6;
+    }
+
+    .car-card:nth-child(6) {
+      grid-column: span 6;
+      margin-top: 50px;
+    }
+
+    .car-card:hover {
+      border-color: rgba(213, 243, 106, .7);
+      transform: translateY(-5px);
+    }
+
+    .car-image {
+      height: clamp(230px, 34vw, 440px);
+      position: relative;
+      overflow: hidden;
+      background: #222;
+    }
+
+    .car-card:nth-child(2) .car-image,
+    .car-card:nth-child(3) .car-image {
+      height: clamp(220px, 28vw, 350px);
+    }
+
+    .car-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .8s cubic-bezier(.2, .7, .2, 1);
+      filter: saturate(.82);
+    }
+
+    .car-card:hover img {
+      transform: scale(1.045);
+    }
+
+    .car-tag {
+      position: absolute;
+      top: 17px;
+      left: 17px;
+      background: rgba(11, 12, 13, .8);
+      backdrop-filter: blur(8px);
+      padding: 8px 10px;
+      font: 9px var(--mono);
+      color: var(--acid);
+      text-transform: uppercase;
+    }
+
+    .car-num {
+      position: absolute;
+      right: 17px;
+      top: 17px;
+      font: 10px var(--mono);
+      color: white;
+    }
+
+    .car-info {
+      padding: 22px 24px 24px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .car-info h3 {
+      font-size: clamp(20px, 2.2vw, 30px);
+      letter-spacing: -.05em;
+      margin: 0 0 8px;
+    }
+
+    .car-spec {
+      font: 9px var(--mono);
+      color: var(--muted);
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+
+    .car-price {
+      text-align: right;
+      font: 12px var(--mono);
+      color: var(--acid);
+    }
+
+    .car-price small {
+      display: block;
+      color: var(--muted);
+      font-size: 9px;
+      margin-bottom: 7px;
+    }
+
+    .car-arrow {
+      grid-column: 1 / -1;
+      border-top: 1px solid var(--line);
+      padding-top: 13px;
+      display: flex;
+      justify-content: space-between;
+      color: #b5b6af;
+      font: 9px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+
+    .car-arrow b {
+      font-size: 16px;
+      color: var(--acid);
+      font-weight: 400;
+    }
+
+    .hidden-card {
+      display: none;
+    }
+
+    .ad-slot {
+      margin: clamp(45px, 7vw, 100px) var(--pad);
+      border: 1px dashed rgba(213, 243, 106, .35);
+      min-height: 150px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      padding: 25px clamp(22px, 5vw, 70px);
+      background:
+        repeating-linear-gradient(
+          135deg,
+          rgba(213, 243, 106, .025) 0 1px,
+          transparent 1px 12px
+        ),
+        #111416;
+      position: relative;
+    }
+
+    .ad-label {
+      position: absolute;
+      right: 14px;
+      top: 12px;
+      color: #85877e;
+      font: 9px var(--mono);
+      letter-spacing: .12em;
+    }
+
+    .ad-kicker {
+      font: 10px var(--mono);
+      color: var(--acid);
+      text-transform: uppercase;
+      letter-spacing: .15em;
+      margin-bottom: 12px;
+    }
+
+    .ad-slot h3 {
+      font-size: clamp(21px, 3vw, 38px);
+      letter-spacing: -.06em;
+      margin: 0 0 8px;
+    }
+
+    .ad-slot p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .ad-placeholder {
+      border: 1px solid var(--line);
+      padding: 18px 22px;
+      color: #999;
+      font: 9px var(--mono);
+      text-align: center;
+      min-width: 210px;
+    }
+
+    .ad-placeholder strong {
+      display: block;
+      color: var(--acid);
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+
+    .manifesto {
+      background: #d5f36a;
+      color: #111;
+      display: grid;
+      grid-template-columns: .7fr 1.3fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .manifesto .section-no {
+      color: #555;
+    }
+
+    .manifesto h2 {
+      font-size: clamp(45px, 7vw, 100px);
+    }
+
+    .manifesto h2 em {
+      color: #5a5d48;
+    }
+
+    .manifesto-copy {
+      padding-top: 60px;
+      max-width: 600px;
+    }
+
+    .manifesto-copy p {
+      font-size: clamp(16px, 2vw, 23px);
+      line-height: 1.65;
+      letter-spacing: -.03em;
+    }
+
+    .manifesto-meta {
+      display: flex;
+      gap: 35px;
+      margin-top: 55px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(0, 0, 0, .25);
+    }
+
+    .manifesto-meta strong {
+      display: block;
+      font: 500 28px var(--serif);
+    }
+
+    .manifesto-meta span {
+      font: 9px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: #555;
+    }
+
+    .experience {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8vw;
+      align-items: center;
+    }
+
+    .experience-visual {
+      height: 600px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .experience-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(.2);
+    }
+
+    .experience-visual:after {
+      content: "V / 01";
+      position: absolute;
+      right: 20px;
+      bottom: 20px;
+      font: 11px var(--mono);
+      color: white;
+    }
+
+    .experience-copy h2 {
+      margin-bottom: 32px;
+    }
+
+    .experience-copy p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 2;
+      max-width: 430px;
+    }
+
+    .steps {
+      margin-top: 45px;
+      border-top: 1px solid var(--line);
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 45px 1fr auto;
+      gap: 15px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: center;
+    }
+
+    .step span {
+      font: 10px var(--mono);
+      color: var(--acid);
+    }
+
+    .step b {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .step i {
+      font: normal 10px var(--mono);
+      color: var(--muted);
+    }
+
+    .services {
+      background: #121416;
+    }
+
+    .services-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .service {
+      display: grid;
+      grid-template-columns: 70px 1fr 1fr 30px;
+      gap: 20px;
+      align-items: center;
+      padding: 26px 0;
+      border-bottom: 1px solid var(--line);
+      transition: .3s;
+    }
+
+    .service:hover {
+      padding-inline: 15px;
+      background: rgba(213, 243, 106, .035);
+    }
+
+    .service .n {
+      font: 11px var(--mono);
+      color: var(--acid);
+    }
+
+    .service h3 {
+      font-size: clamp(20px, 3vw, 36px);
+      letter-spacing: -.06em;
+      margin: 0;
+    }
+
+    .service p {
+      font-size: 11px;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 350px;
+    }
+
+    .service b {
+      color: var(--acid);
+      font-size: 20px;
+      font-weight: 400;
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8vw;
+    }
+
+    .contact h2 {
+      margin-bottom: 28px;
+    }
+
+    .contact p {
+      font-size: 12px;
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 370px;
+    }
+
+    .contact-form {
+      border-top: 1px solid var(--line);
+      padding-top: 20px;
+    }
+
+    .field {
+      display: block;
+      margin-bottom: 23px;
+    }
+
+    .field span {
+      display: block;
+      font: 9px var(--mono);
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      margin-bottom: 9px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      padding: 12px 0;
+      color: var(--paper);
+      font: 13px var(--sans);
+      outline: none;
+      border-radius: 0;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--acid);
+    }
+
+    .field select option {
+      background: #111;
+    }
+
+    .form-note {
+      font: 9px var(--mono);
+      color: var(--muted);
+      line-height: 1.7;
+      margin-top: 14px;
+    }
+
+    .form-success {
+      display: none;
+      color: var(--acid);
+      font: 11px var(--mono);
+      margin-top: 16px;
+    }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 28px var(--pad);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      color: var(--muted);
+      font: 9px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+
+    .footer .brand {
+      color: var(--paper);
+      font-size: 16px;
+    }
+
+    .cursor-orb {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--acid);
+      pointer-events: none;
+      z-index: 100;
+      mix-blend-mode: difference;
+      transform: translate(-50%, -50%);
+    }
+
+    .progress {
+      position: fixed;
+      left: 0;
+      top: 0;
+      height: 2px;
+      background: var(--acid);
+      width: 0;
+      z-index: 100;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(0, 0, 0, .78);
+      backdrop-filter: blur(14px);
+      display: none;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .modal.open {
+      display: grid;
+    }
+
+    .modal-box {
+      width: min(900px, 100%);
+      background: #131618;
+      border: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      position: relative;
+    }
+
+    .modal-box img {
+      width: 100%;
+      height: 100%;
+      min-height: 400px;
+      object-fit: cover;
+    }
+
+    .modal-info {
+      padding: 50px 35px;
+      align-self: center;
+    }
+
+    .modal-info h3 {
+      font-size: 36px;
+      letter-spacing: -.06em;
+      margin: 15px 0;
+    }
+
+    .modal-info p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .modal-close {
+      position: absolute;
+      right: 15px;
+      top: 15px;
+      background: #111;
+      border: 1px solid var(--line);
+      padding: 10px 14px;
+      font: 10px var(--mono);
+    }
+
+    @keyframes marquee {
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    @keyframes heroIn {
+      from {
+        transform: scale(1.08);
+        opacity: .5;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .header-mid,
+      .call {
+        display: none;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy {
+        padding: 70px var(--pad) 45px;
+      }
+
+      .hero-visual {
+        min-height: 55vw;
+        grid-row: 1;
+      }
+
+      .hero-visual:after {
+        background: linear-gradient(0deg, var(--bg), transparent 50%);
+      }
+
+      .side-index {
+        display: none;
+      }
+
+      .cars-grid {
+        gap: 12px;
+      }
+
+      .car-card:nth-child(n) {
+        grid-column: span 6;
+        margin-top: 0;
+      }
+
+      .car-card:nth-child(1) {
+        grid-column: span 12;
+      }
+
+      .manifesto {
+        grid-template-columns: 1fr;
+      }
+
+      .manifesto-copy {
+        padding-top: 0;
+      }
+
+      .experience {
+        grid-template-columns: 1fr;
+      }
+
+      .experience-visual {
+        height: 55vw;
+        min-height: 300px;
+      }
+
+      .contact {
+        grid-template-columns: 1fr;
+      }
+
+      .ad-slot {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .ad-placeholder {
+        justify-self: start;
+      }
+
+      .menu-overlay {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-meta {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .topline {
+        font-size: 8px;
+      }
+
+      .header {
+        height: 68px;
+      }
+
+      .brand {
+        font-size: 17px;
+      }
+
+      .hero h1 {
+        font-size: clamp(54px, 17vw, 90px);
+      }
+
+      .hero-visual {
+        min-height: 75vw;
+      }
+
+      .hero-actions {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-intro {
+        margin-top: 22px;
+      }
+
+      .car-card:nth-child(n) {
+        grid-column: span 12;
+      }
+
+      .car-image,
+      .car-card:nth-child(2) .car-image,
+      .car-card:nth-child(3) .car-image {
+        height: 65vw;
+      }
+
+      .car-info {
+        padding: 18px;
+      }
+
+      .manifesto-meta {
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+
+      .service {
+        grid-template-columns: 35px 1fr 20px;
+      }
+
+      .service p {
+        grid-column: 2;
+      }
+
+      .service b {
+        grid-column: 3;
+        grid-row: 1;
+      }
+
+      .footer {
+        flex-wrap: wrap;
+      }
+
+      .modal-box {
+        grid-template-columns: 1fr;
+        max-height: 90vh;
+        overflow: auto;
+      }
+
+      .modal-box img {
+        min-height: 220px;
+        height: 45vw;
+      }
+
+      .modal-info {
+        padding: 25px;
+      }
+
+      .menu-links a {
+        font-size: 15vw;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *:before,
+      *:after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <div class="cursor-orb" id="orb"></div>
+
+  <div class="topline mono">
+    <span>Independent automotive gallery · Est. 2024</span>
+    <span>Москва / Онлайн-подбор</span>
+  </div>
+
+  <header class="header">
+    <a class="brand" href="#top">
+      <span class="brand-mark">V.</span> VÉLOCITY
+    </a>
+    <nav class="header-mid">
+      <a href="#collection">Коллекция</a>
+      <a href="#philosophy">Философия</a>
+      <a href="#services">Сервис</a>
+    </nav>
+    <div class="header-right">
+      <a class="call" href="#contact">+7 495 120–24–80</a>
+      <button class="menu-trigger" id="menuOpen">
+        <span class="hamb"><i></i><i></i></span>
+        Explore
+      </button>
+    </div>
+  </header>
+
+  <nav class="side-index" aria-label="Навигация по странице">
+    <a href="#top" class="active">00 / INTRO</a>
+    <a href="#collection">01 / STOCK</a>
+    <a href="#philosophy">02 / IDEA</a>
+    <a href="#experience">03 / METHOD</a>
+    <a href="#services">04 / SERVICE</a>
+    <a href="#contact">05 / CONTACT</a>
+  </nav>
+
+  <div class="menu-overlay" id="menu">
+    <button class="menu-close" id="menuClose">CLOSE ×</button>
+    <div class="menu-links">
+      <a href="#collection">Коллекция<span class="mono"> 01</span></a>
+      <a href="#philosophy">Философия<span class="mono"> 02</span></a>
+      <a href="#experience">Опыт<span class="mono"> 03</span></a>
+      <a href="#services">Сервисы<span class="mono"> 04</span></a>
+      <a href="#contact">Контакт<span class="mono"> 05</span></a>
+    </div>
+    <div class="menu-meta">
+      <b>VÉLOCITY<br>Automotive Gallery</b>
+      Не просто автомобиль.<br>
+      Правильное продолжение характера.<br><br>
+      МОСКВА · РАБОТАЕМ ПО ЗАПИСИ<br>
+      ЕЖЕДНЕВНО 10:00 — 21:00
+    </div>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow mono">Curated machines / 2026</div>
+        <h1>Drive<br>your <em>own</em><br>story.</h1>
+        <p class="hero-desc">
+          Коллекция автомобилей, выбранных не по цифрам в каталоге. По характеру,
+          состоянию и тому самому ощущению за рулём.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-acid" href="#collection">Исследовать коллекцию ↗</a>
+          <a class="text-link" href="#philosophy">Наш подход</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img
+          src="https://images.unsplash.com/photo-1617814065893-00757125efab?auto=format&fit=crop&w=2200&q=85"
+          alt="Чёрный Mercedes-AMG GT на набережной Монако"
+        >
+        <div class="hero-stamp">
+          SELECTED<br>NOT STOCK<br>✳
+        </div>
+        <div class="hero-index">01 — 06 / SELECTED CARS</div>
+        <div class="hero-caption">
+          <div>
+            <strong>Mercedes-AMG GT R</strong>
+            THE ART OF CONTROL
+          </div>
+          <span>MONACO / 2021</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker">
+      <div class="ticker-track">
+        <span>Curated automotive</span>
+        <span>Personal selection</span>
+        <span>Beyond ordinary</span>
+        <span>Curated automotive</span>
+        <span>Personal selection</span>
+        <span>Beyond ordinary</span>
+      </div>
+    </div>
+
+    <section class="section" id="collection">
+      <div class="section-head">
+        <div>
+          <div class="section-no">01 / THE COLLECTION</div>
+          <h2>Machines with<br><em>character.</em></h2>
+        </div>
+        <p class="section-intro">
+          Небольшая коллекция автомобилей, каждый из которых заслуживает отдельного
+          знакомства.
+        </p>
+      </div>
+
+      <div class="filters" id="filters">
+        <button class="filter active" data-filter="all">Все автомобили · 05</button>
+        <button class="filter" data-filter="sport">Спорткары</button>
+        <button class="filter" data-filter="gt">Gran turismo</button>
+        <button class="filter" data-filter="daily">На каждый день</button>
+      </div>
+
+      <div class="cars-grid" id="carsGrid">
+        <article
+          class="car-card"
+          data-type="sport"
+          data-name="Porsche 911 GT3"
+          data-price="от 28 900 000 ₽"
+          data-image="https://images.unsplash.com/photo-1792955104724-dd6ffa03dbdd?auto=format&fit=crop&w=1800&q=85"
+          data-description="Лёгкий, точный и честный спорткар. Атмосферный характер, выверенная управляемость и связь с дорогой, которую сложно спутать с чем-либо ещё."
+        >
+          <div class="car-image">
+            <img
+              loading="lazy"
+              src="https://images.unsplash.com/photo-1792955104724-dd6ffa03dbdd?auto=format&fit=crop&w=1600&q=85"
+              alt="Porsche 911 GT3 на трассе"
+            >
+            <span class="car-tag">Track-bred</span>
+            <span class="car-num">01 / 05</span>
+          </div>
+          <div class="car-info">
+            <div>
+              <h3>Porsche 911 GT3</h3>
+              <div class="car-spec">4.0L · PDK · RWD</div>
+            </div>
+            <div class="car-price"><small>ОТ</small>28 900 000 ₽</div>
+            <div class="car-arrow"><span>Открыть автомобиль</span><b>↗</b></div>
+          </div>
+        </article>
+
+        <article
+          class="car-card"
+          data-type="gt"
+          data-name="Mercedes-AMG GT"
+          data-price="от 19 700 000 ₽"
+          data-image="https://images.unsplash.com/photo-1649869241460-c1b4c977ed85?auto=format&fit=crop&w=1800&q=85"
+          data-description="Гран-туризмо с выразительным силуэтом и мощным характером. Создан для длинных маршрутов, где важны и динамика, и комфорт."
+        >
+          <div class="car-image">
+            <img
+              loading="lazy"
+              src="https://images.unsplash.com/photo-1649869241460-c1b4c977ed85?auto=format&fit=crop&w=1400&q=85"
+              alt="Mercedes-AMG GT купе"
+            >
+            <span class="car-tag">Grand touring</span>
+            <span class="car-num">02 / 05</span>
+          </div>
+          <div class="car-info">
+            <div>
+              <h3>Mercedes-AMG GT</h3>
+              <div class="car-spec">4.0L V8 · 4MATIC+</div>
+            </div>
+            <div class="car-price"><small>ОТ</small>19 700 000 ₽</div>
+            <div class="car-arrow"><span>Открыть автомобиль</span><b>↗</b></div>
+          </div>
+        </article>
+
+        <article
+          class="car-card"
+          data-type="daily"
+          data-name="Audi RS 6 Avant"
+          data-price="от 16 400 000 ₽"
+          data-image="https://images.unsplash.com/photo-1772250844673-f9b264988eeb?auto=format&fit=crop&w=1800&q=85"
+          data-description="Практичность универсала и темперамент настоящего RS. Пространство для повседневной жизни без компромиссов в ощущениях."
+        >
+          <div class="car-image">
+            <img
+              loading="lazy"
+              src="https://images.unsplash.com/photo-1772250844673-f9b264988eeb?auto=format&fit=crop&w=1400&q=85"
+              alt="Белый Audi RS6 Avant"
+            >
+            <span class="car-tag">Everyday performance</span>
+            <span class="car-num">03 / 05</span>
+          </div>
+          <div class="car-info">
+            <div>
+              <h3>Audi RS 6 Avant</h3>
+              <div class="car-spec">4.0L V8 · quattro</div>
+            </div>
+            <div class="car-price"><small>ОТ</small>16 400 000 ₽</div>
+            <div class="car-arrow"><span>Открыть автомобиль</span><b>↗</b></div>
+          </div>
+        </article>
+
+        <article
+          class="car-card"
+          data-type="sport"
+          data-name="BMW M5 Competition"
+          data-price="от 14 800 000 ₽"
+          data-image="https://images.unsplash.com/photo-1652515605560-3a3cec556cd3?auto=format&fit=crop&w=1800&q=85"
+          data-description="Спортивный седан с характером, который не нужно объяснять. Сдержанный снаружи, эмоциональный в движении."
+        >
+          <div class="car-image">
+            <img
+              loading="lazy"
+              src="https://images.unsplash.com/photo-1652515605560-3a3cec556cd3?auto=format&fit=crop&w=1600&q=85"
+              alt="BMW M5 Competition"
+            >
+            <span class="car-tag">Executive sport</span>
+            <span class="car-num">04 / 05</span>
+          </div>
+          <div class="car-info">
+            <div>
+              <h3>BMW M5 Competition</h3>
+              <div class="car-spec">4.4L V8 · M xDrive</div>
+            </div>
+            <div class="car-price"><small>ОТ</small>14 800 000 ₽</div>
+            <div class="car-arrow"><span>Открыть автомобиль</span><b>↗</b></div>
+          </div>
+        </article>
+
+        <article
+          class="car-card"
+          data-type="sport"
+          data-name="Ferrari 488 GTB"
+          data-price="от 24 500 000 ₽"
+          data-image="https://images.unsplash.com/photo-1773220383898-165bff34aff7?auto=format&fit=crop&w=1800&q=85"
+          data-description="Итальянская школа скорости и дизайна. Ferrari 488 GTB сочетает турбированный V8, выразительную аэродинамику и эмоциональный звук."
+        >
+          <div class="car-image">
+            <img
+              loading="lazy"
+              src="https://images.unsplash.com/photo-1773220383898-165bff34aff7?auto=format&fit=crop&w=1400&q=85"
+              alt="Красный Ferrari 488 GTB"
+            >
+            <span class="car-tag">Italian blood</span>
+            <span class="car-num">05 / 05</span>
+          </div>
+          <div class="car-info">
+            <div>
+              <h3>Ferrari 488 GTB</h3>
+              <div class="car-spec">3.9L V8 · RWD</div>
+            </div>
+            <div class="car-price"><small>ОТ</small>24 500 000 ₽</div>
+            <div class="car-arrow"><span>Открыть автомобиль</span><b>↗</b></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <aside class="ad-slot" aria-label="Рекламный блок Яндекс РСЯ">
+      <span class="ad-label">РЕКЛАМА · DEMO SLOT 01</span>
+      <div>
+        <div class="ad-kicker">Партнёрская рекомендация</div>
+        <h3>Ваш бренд может быть здесь.</h3>
+        <p>
+          Рекламное место для нативного размещения партнёра или блока Рекламной
+          сети Яндекса.
+        </p>
+      </div>
+      <div class="ad-placeholder">
+        <strong>ЯНДЕКС РСЯ</strong>
+        Место для рекламного блока<br>
+        адаптивный формат
+      </div>
+    </aside>
+
+    <section class="section manifesto" id="philosophy">
+      <div>
+        <div class="section-no">02 / THE IDEA</div>
+        <h2>Less choice.<br><em>More meaning.</em></h2>
+      </div>
+      <div class="manifesto-copy">
+        <p>
+          Мы не стремимся заполнить пространство сотнями объявлений. Мы отбираем
+          автомобили, за которыми стоит история, инженерная мысль и удовольствие
+          от владения.
+        </p>
+        <p>
+          Каждый экземпляр проходит проверку документов, технического состояния
+          и истории обслуживания. Мы знакомим вас с автомобилем до того, как вы
+          принимаете решение.
+        </p>
+        <div class="manifesto-meta">
+          <div>
+            <strong>05</strong>
+            <span>Автомобилей в подборке</span>
+          </div>
+          <div>
+            <strong>100%</strong>
+            <span>Прозрачность истории</span>
+          </div>
+          <div>
+            <strong>1:1</strong>
+            <span>Персональный подход</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section experience" id="experience">
+      <div class="experience-visual">
+        <img
+          loading="lazy"
+          src="https://images.unsplash.com/photo-1617814065893-00757125efab?auto=format&fit=crop&w=1400&q=80"
+          alt="Детали автомобиля Mercedes-AMG GT"
+        >
+      </div>
+      <div class="experience-copy">
+        <div class="section-no">03 / YOUR EXPERIENCE</div>
+        <h2>Meet it.<br><em>Feel it.</em><br>Know it.</h2>
+        <p>
+          Знакомство с автомобилем начинается не с договора. Мы подготовим машину,
+          расскажем о её истории и дадим время почувствовать, подходит ли она
+          именно вам.
+        </p>
+        <div class="steps">
+          <div class="step">
+            <span>01</span>
+            <b>Личный бриф</b>
+            <i>15 MIN</i>
+          </div>
+          <div class="step">
+            <span>02</span>
+            <b>Подбор и проверка</b>
+            <i>1–3 DAYS</i>
+          </div>
+          <div class="step">
+            <span>03</span>
+            <b>Закрытый просмотр</b>
+            <i>BY APPOINTMENT</i>
+          </div>
+          <div class="step">
+            <span>04</span>
+            <b>Передача автомобиля</b>
+            <i>YOUR MOMENT</i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="ad-slot" aria-label="Рекламный блок Яндекс РСЯ">
+      <span class="ad-label">РЕКЛАМА · DEMO SLOT 02</span>
+      <div>
+        <div class="ad-kicker">В пространстве VÉLOCITY</div>
+        <h3>Реклама без визуального шума.</h3>
+        <p>
+          Второй формат размещения — горизонтальный рекламный модуль между
+          смысловыми разделами.
+        </p>
+      </div>
+      <div class="ad-placeholder">
+        <strong>РСЯ / ADAPTIVE</strong>
+        Контейнер под код РСЯ<br>
+        desktop + mobile
+      </div>
+    </aside>
+
+    <section class="section services" id="services">
+      <div class="section-head">
+        <div>
+          <div class="section-no">04 / BEYOND THE CAR</div>
+          <h2>More than<br><em>purchase.</em></h2>
+        </div>
+        <p class="section-intro">
+          Сопровождаем не только выбор автомобиля, но и весь путь после него.
+        </p>
+      </div>
+
+      <div class="services-list">
+        <div class="service">
+          <span class="n">01</span>
+          <h3>Trade-in</h3>
+          <p>
+            Оценка текущего автомобиля и зачёт его стоимости при покупке
+            следующего.
+          </p>
+          <b>↗</b>
+        </div>
+        <div class="service">
+          <span class="n">02</span>
+          <h3>Доставка</h3>
+          <p>Организуем безопасную доставку автомобиля в удобный для вас город.</p>
+          <b>↗</b>
+        </div>
+        <div class="service">
+          <span class="n">03</span>
+          <h3>Проверка</h3>
+          <p>Диагностика, юридическая проверка и подробный отчёт до сделки.</p>
+          <b>↗</b>
+        </div>
+        <div class="service">
+          <span class="n">04</span>
+          <h3>Персональный поиск</h3>
+          <p>Найдём редкую комплектацию или модель под ваши требования.</p>
+          <b>↗</b>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div>
+        <div class="section-no">05 / START A CONVERSATION</div>
+        <h2>Find your<br><em>next story.</em></h2>
+        <p>
+          Расскажите, какой автомобиль вы ищете. Мы свяжемся с вами и подготовим
+          персональную подборку.
+        </p>
+        <div class="mono accent" style="margin-top: 35px">
+          MOSCOW · BY APPOINTMENT
+        </div>
+        <p>+7 495 120–24–80<br>hello@velocity.gallery</p>
+      </div>
+
+      <form class="contact-form" id="leadForm">
+        <label class="field">
+          <span>Ваше имя</span>
+          <input required name="name" placeholder="Как к вам обращаться">
+        </label>
+        <label class="field">
+          <span>Телефон или Telegram</span>
+          <input required name="contact" placeholder="Контакт для связи">
+        </label>
+        <label class="field">
+          <span>Интересующий автомобиль</span>
+          <select name="car">
+            <option>Пока выбираю</option>
+            <option>Porsche 911 GT3</option>
+            <option>Mercedes-AMG GT</option>
+            <option>Audi RS 6 Avant</option>
+            <option>BMW M5 Competition</option>
+            <option>Ferrari 488 GTB</option>
+          </select>
+        </label>
+        <button class="btn-acid" type="submit">Отправить запрос ↗</button>
+        <div class="form-note">
+          Демонстрационная форма портфолио. Данные не отправляются на сервер и не
+          сохраняются.
+        </div>
+        <div class="form-success" id="formSuccess">
+          Спасибо! Это демонстрация интерфейса — отправка отключена.
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand" href="#top">
+      <span class="brand-mark">V.</span> VÉLOCITY
+    </a>
+    <span>© 2026 · CONCEPT DEALERSHIP</span>
+    <span>DESIGNED TO BE DRIVEN ↗</span>
+  </footer>
+
+  <div class="modal" id="carModal">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose">CLOSE ×</button>
+      <img id="modalImage" src="" alt="">
+      <div class="modal-info">
+        <div class="section-no">VEHICLE / SELECTED</div>
+        <h3 id="modalTitle"></h3>
+        <div class="accent mono" id="modalPrice"></div>
+        <p id="modalDescription"></p>
+        <a class="btn-acid" href="#contact" id="modalLink">Запросить просмотр ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const $ = (selector, root = document) => root.querySelector(selector);
+    const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+    const menu = $('#menu');
+    $('#menuOpen').addEventListener('click', () => menu.classList.add('open'));
+    $('#menuClose').addEventListener('click', () => menu.classList.remove('open'));
+    $$('.menu-links a').forEach(link => {
+      link.addEventListener('click', () => menu.classList.remove('open'));
+    });
+
+    const sections = $$('main section[id]');
+    const navLinks = $$('.side-index a');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const targetHref = '#' + entry.target.id;
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === targetHref);
+          });
+        }
+      });
+    }, { rootMargin: '-40% 0px -50% 0px' });
+
+    sections.forEach(section => observer.observe(section));
+
+    window.addEventListener('scroll', () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const pct = max > 0 ? (scrollY / max) * 100 : 0;
+      $('#progress').style.width = pct + '%';
+    });
+
+    $$('.filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        $$('.filter').forEach(other => other.classList.remove('active'));
+        btn.classList.add('active');
+
+        const selected = btn.dataset.filter;
+        $$('.car-card').forEach(card => {
+          const shouldHide = selected !== 'all' && card.dataset.type !== selected;
+          card.classList.toggle('hidden-card', shouldHide);
+        });
+      });
+    });
+
+    const modal = $('#carModal');
+    $$('.car-card').forEach(card => {
+      card.addEventListener('click', () => {
+        $('#modalImage').src = card.dataset.image;
+        $('#modalTitle').textContent = card.dataset.name;
+        $('#modalPrice').textContent = card.dataset.price;
+        $('#modalDescription').textContent = card.dataset.description;
+        modal.classList.add('open');
+      });
+    });
+
+    $('#modalClose').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', event => {
+      if (event.target === modal) {
+        modal.classList.remove('open');
+      }
+    });
+    $('#modalLink').addEventListener('click', () => modal.classList.remove('open'));
+
+    $('#leadForm').addEventListener('submit', event => {
+      event.preventDefault();
+      $('#formSuccess').style.display = 'block';
+    });
+
+    const orb = $('#orb');
+    if (matchMedia('(pointer:fine)').matches) {
+      window.addEventListener('mousemove', event => {
+        orb.style.left = event.clientX + 'px';
+        orb.style.top = event.clientY + 'px';
+      });
+    } else {
+      orb.style.display = 'none';
+    }
+  </script>
+</body>
+</html>
