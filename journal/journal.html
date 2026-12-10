@@ -1,0 +1,1989 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eae9e5">
+  <title>KWORK PORTFOLIO — Websites with their own character</title>
+  <meta
+    name="description"
+    content="Коллекция демонстрационных веб-проектов с индивидуальными визуальными концепциями, дизайн-системами и интерактивными решениями."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,600&display=swap"
+    rel="stylesheet"
+  >
+  <style>
+    :root {
+      --paper-base: #e7e6e2;
+      --ink: #151513;
+      --ink-soft: #43433e;
+      --ink-muted: #6c6b64;
+      --red: #c63626;
+      --red-dark: #9e2619;
+      --rule: rgba(21, 21, 19, 0.2);
+      --rule-strong: rgba(21, 21, 19, 0.45);
+      --sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+      --gutter: clamp(20px, 4.5vw, 68px);
+      --max-w: 1340px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 86px;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--paper-base);
+      color: var(--ink);
+      font: 16px/1.6 var(--sans);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--red);
+      color: #f8f7f4;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    /* Постоянный слой реальной мятой бумаги на весь экран */
+    .paper-sheet {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      pointer-events: none;
+      background-color: var(--paper-base);
+      background-image: url("./paper-texture.jpg");
+      background-position: center center;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+
+    /* Тонкая типографская сетка разметки поверх бумаги */
+    .press-marks {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .press-rail {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: rgba(21, 21, 19, 0.08);
+    }
+
+    .press-rail.left {
+      left: var(--gutter);
+    }
+
+    .press-rail.right {
+      right: var(--gutter);
+    }
+
+    .wrap {
+      width: min(var(--max-w), calc(100% - var(--gutter) * 2));
+      margin-inline: auto;
+    }
+
+    /* Полоса прогресса чтения */
+    .scroll-progress {
+      position: fixed;
+      left: 0;
+      top: 0;
+      height: 2px;
+      width: 0%;
+      background: var(--red);
+      z-index: 90;
+      transition: width 0.08s linear;
+    }
+
+    /* Липкая журнальная шапка */
+    .folio-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      border-bottom: 1px solid var(--rule);
+      background: rgba(235, 234, 230, 0.72);
+      backdrop-filter: blur(6px);
+    }
+
+    .folio-inner {
+      height: 68px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .folio-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font: 500 11px var(--mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .folio-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--red);
+      flex-shrink: 0;
+    }
+
+    .folio-status {
+      font: 11px var(--mono);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .folio-status b {
+      color: var(--red);
+      font-weight: 500;
+    }
+
+    .folio-nav {
+      justify-self: end;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font: 11px var(--mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .folio-nav a {
+      position: relative;
+      padding: 6px 0;
+      color: var(--ink-soft);
+      transition: color 0.25s ease;
+    }
+
+    .folio-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 2px;
+      height: 1px;
+      background: var(--red);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .folio-nav a:hover,
+    .folio-nav a.active {
+      color: var(--ink);
+    }
+
+    .folio-nav a:hover::after,
+    .folio-nav a.active::after {
+      transform: scaleX(1);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      justify-self: end;
+      font: 11px var(--mono);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1px solid var(--rule-strong);
+      padding: 8px 12px;
+    }
+
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--rule);
+      padding: 14px var(--gutter) 18px;
+      background: rgba(235, 234, 230, 0.94);
+    }
+
+    .mobile-drawer.open {
+      display: grid;
+      gap: 8px;
+    }
+
+    .mobile-drawer a {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--rule);
+      font: 12px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* Боковой индикатор позиции на странице */
+    .side-tracker {
+      position: fixed;
+      right: max(10px, calc(var(--gutter) * 0.35));
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 45;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    .side-tracker a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font: 10px var(--mono);
+      color: var(--ink-muted);
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .side-tracker a .pip {
+      width: 12px;
+      height: 1px;
+      background: var(--rule-strong);
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    .side-tracker a .num {
+      opacity: 0;
+      transform: translateX(4px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .side-tracker a:hover .num,
+    .side-tracker a.active .num {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .side-tracker a.active {
+      color: var(--red);
+    }
+
+    .side-tracker a.active .pip {
+      width: 24px;
+      background: var(--red);
+    }
+
+    /* Обложка / Hero */
+    .cover {
+      padding: clamp(44px, 7vh, 84px) 0 clamp(54px, 8vh, 96px);
+      border-bottom: 1px solid var(--rule-strong);
+      position: relative;
+    }
+
+    .cover-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--rule);
+      font: 11px var(--mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .cover-meta .mark {
+      color: var(--red);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cover-meta .mark::before {
+      content: "✳";
+      font-size: 14px;
+    }
+
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: clamp(28px, 5vw, 72px);
+      padding-top: clamp(32px, 5vh, 60px);
+      align-items: end;
+    }
+
+    .cover-title {
+      margin: 0;
+      font-weight: 800;
+      font-size: clamp(54px, 9.6vw, 148px);
+      line-height: 0.87;
+      letter-spacing: -0.06em;
+      text-transform: uppercase;
+    }
+
+    .title-line {
+      display: block;
+      overflow: hidden;
+    }
+
+    .title-word {
+      display: inline-block;
+      transform: translateY(105%);
+      opacity: 0;
+      transition:
+        transform 0.85s cubic-bezier(0.19, 1, 0.22, 1),
+        opacity 0.6s ease;
+    }
+
+    .cover.is-ready .title-word {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .cover.is-ready .title-line:nth-child(2) .title-word {
+      transition-delay: 0.12s;
+    }
+
+    .title-subline {
+      margin: 26px 0 0;
+      font: italic 500 clamp(24px, 3.2vw, 44px)/1.12 var(--serif);
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.7s ease 0.28s, transform 0.7s ease 0.28s;
+    }
+
+    .cover.is-ready .title-subline {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .title-subline span {
+      color: var(--red);
+      position: relative;
+      display: inline-block;
+    }
+
+    .editorial-underline {
+      position: absolute;
+      left: -2%;
+      bottom: -8px;
+      width: 104%;
+      height: 14px;
+      pointer-events: none;
+    }
+
+    .editorial-underline path {
+      fill: none;
+      stroke: var(--red);
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-dasharray: 280;
+      stroke-dashoffset: 280;
+      transition: stroke-dashoffset 1s cubic-bezier(0.22, 1, 0.36, 1) 0.55s;
+    }
+
+    .cover.is-ready .editorial-underline path {
+      stroke-dashoffset: 0;
+    }
+
+    .cover-aside {
+      border-left: 1px solid var(--rule);
+      padding-left: clamp(20px, 3vw, 40px);
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.7s ease 0.38s, transform 0.7s ease 0.38s;
+    }
+
+    .cover.is-ready .cover-aside {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .editor-note {
+      display: inline-block;
+      font: italic 500 13px var(--serif);
+      color: var(--red);
+      border: 1px solid rgba(198, 54, 38, 0.55);
+      padding: 4px 10px;
+      transform: rotate(-1.5deg);
+      margin-bottom: 18px;
+      mix-blend-mode: multiply;
+    }
+
+    .cover-desc {
+      margin: 0 0 26px;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+      max-width: 420px;
+    }
+
+    .cover-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 18px;
+      border: 1px solid var(--ink);
+      font: 500 11px var(--mono);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .cover-cta:hover {
+      background: var(--red);
+      border-color: var(--red);
+      color: #f8f7f4;
+    }
+
+    .cover-cta .arrow {
+      transition: transform 0.25s ease;
+    }
+
+    .cover-cta:hover .arrow {
+      transform: translate(2px, 2px);
+    }
+
+    /* Оглавление номера (быстрый интерактивный индекс) */
+    .toc-strip {
+      margin-top: clamp(38px, 6vh, 64px);
+      padding-top: 20px;
+      border-top: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+    }
+
+    .toc-item {
+      padding: 10px 10px 12px 0;
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: transform 0.25s ease;
+    }
+
+    .toc-item:last-child {
+      border-right: 0;
+    }
+
+    .toc-item:hover {
+      transform: translateY(-2px);
+    }
+
+    .toc-item span {
+      font: 10px var(--mono);
+      color: var(--red);
+      letter-spacing: 0.1em;
+    }
+
+    .toc-item strong {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .toc-item small {
+      font: 11px var(--serif);
+      font-style: italic;
+      color: var(--ink-muted);
+    }
+
+    /* Общие стили журнальных разворотов */
+    .spreads {
+      padding: clamp(32px, 5vw, 60px) 0;
+    }
+
+    .spread {
+      padding: clamp(56px, 8vw, 108px) 0;
+      border-bottom: 1px solid var(--rule);
+      position: relative;
+    }
+
+    .spread:last-of-type {
+      border-bottom: 0;
+    }
+
+    /* Анимация появления разворота */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition:
+        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Анимация редакторских разделительных линий */
+    .anim-rule {
+      height: 1px;
+      background: var(--rule-strong);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .is-visible .anim-rule {
+      transform: scaleX(1);
+    }
+
+    .proj-num {
+      font: 500 12px var(--mono);
+      letter-spacing: 0.14em;
+      color: var(--red);
+    }
+
+    .proj-cat {
+      font: 11px var(--mono);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .proj-title {
+      margin: 0;
+      font-size: clamp(32px, 4.4vw, 62px);
+      line-height: 0.96;
+      letter-spacing: -0.045em;
+      font-weight: 800;
+    }
+
+    .proj-title em {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-style: italic;
+      letter-spacing: -0.02em;
+    }
+
+    .proj-desc {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+      max-width: 460px;
+    }
+
+    .margin-note {
+      font: italic 400 14px/1.45 var(--serif);
+      color: var(--red);
+      mix-blend-mode: multiply;
+    }
+
+    .open-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font: 500 11px var(--mono);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--ink);
+      transition: color 0.25s ease, border-color 0.25s ease, gap 0.25s ease;
+    }
+
+    .open-link:hover {
+      color: var(--red);
+      border-color: var(--red);
+      gap: 18px;
+    }
+
+    .open-link .arr {
+      font-size: 15px;
+      transition: transform 0.25s ease;
+    }
+
+    .open-link:hover .arr {
+      transform: translate(2px, -2px);
+    }
+
+    /* Контейнер для живого превью существующих HTML-страниц */
+    .plate {
+      display: block;
+      position: relative;
+      border: 1px solid rgba(21, 21, 19, 0.35);
+      background: #141414;
+      box-shadow:
+        0 18px 38px rgba(21, 21, 19, 0.13),
+        0 2px 6px rgba(21, 21, 19, 0.08);
+      overflow: hidden;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+    }
+
+    .plate:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        0 26px 52px rgba(21, 21, 19, 0.17),
+        0 4px 10px rgba(21, 21, 19, 0.1);
+    }
+
+    .plate::before,
+    .plate::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+      z-index: 4;
+      border-color: var(--red);
+      border-style: solid;
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .plate::before {
+      top: 8px;
+      left: 8px;
+      border-width: 1.5px 0 0 1.5px;
+      transform: translate(-3px, -3px);
+    }
+
+    .plate::after {
+      bottom: 8px;
+      right: 8px;
+      border-width: 0 1.5px 1.5px 0;
+      transform: translate(3px, 3px);
+    }
+
+    .plate:hover::before,
+    .plate:hover::after {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+
+    .plate-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+    }
+
+    .plate-viewport.tall {
+      aspect-ratio: 4 / 3;
+    }
+
+    .plate-viewport.wide {
+      aspect-ratio: 16 / 9;
+    }
+
+    .plate-viewport iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1360px;
+      height: 850px;
+      border: 0;
+      transform-origin: top left;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .plate-viewport.tall iframe {
+      width: 1200px;
+      height: 900px;
+    }
+
+    .plate-viewport.wide iframe {
+      width: 1440px;
+      height: 810px;
+    }
+
+    .plate-badge {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      z-index: 3;
+      background: rgba(244, 243, 239, 0.92);
+      color: var(--ink);
+      border: 1px solid rgba(21, 21, 19, 0.28);
+      padding: 5px 9px;
+      font: 10px var(--mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .plate:hover .plate-badge {
+      background: var(--red);
+      color: #f8f7f4;
+      border-color: var(--red);
+    }
+
+    /* ---------- 6 уникальных композиций для 6 проектов ---------- */
+
+    /* 01. PulseBot — Широкий журнальный разворот слева, колонка метаданных справа */
+    .comp-pulse {
+      display: grid;
+      grid-template-columns: 1.32fr 0.68fr;
+      gap: clamp(24px, 4.2vw, 56px);
+      align-items: center;
+    }
+
+    .comp-pulse .info {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .comp-pulse .head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 12px;
+    }
+
+    .comp-pulse .spec-list {
+      margin: 4px 0 6px;
+      padding: 14px 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      font: 11px/1.8 var(--mono);
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* 02. Точный ход — Редакционная инверсия: слева узкий индекс + текст, справа плашка */
+    .comp-tochny {
+      display: grid;
+      grid-template-columns: 76px 0.8fr 1.2fr;
+      gap: clamp(18px, 3vw, 42px);
+      align-items: start;
+    }
+
+    .comp-tochny .rail-no {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font: 11px var(--mono);
+      letter-spacing: 0.18em;
+      color: var(--red);
+      border-left: 1px solid var(--red);
+      padding-left: 10px;
+      justify-self: start;
+    }
+
+    .comp-tochny .info {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-top: 10px;
+    }
+
+    .comp-tochny .stamp {
+      align-self: flex-start;
+      margin-top: 8px;
+      border: 1px solid var(--red);
+      color: var(--red);
+      padding: 4px 10px;
+      font: 10px var(--mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      mix-blend-mode: multiply;
+    }
+
+    /* 03. Спринт.Практикум — Смещённая асимметрия: заголовок наверху, узкий 4:3 макет */
+    .comp-sprint .top-banner {
+      display: grid;
+      grid-template-columns: 0.35fr 1fr 0.45fr;
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 28px;
+    }
+
+    .comp-sprint .body-grid {
+      display: grid;
+      grid-template-columns: 0.22fr 0.95fr 0.65fr;
+      gap: clamp(20px, 3.5vw, 48px);
+      align-items: end;
+    }
+
+    .comp-sprint .callout {
+      border-top: 1px solid var(--red);
+      padding-top: 12px;
+      align-self: start;
+    }
+
+    .comp-sprint .side-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding-bottom: 10px;
+    }
+
+    /* 04. Слой — Архитектурная модульная сетка: крупный заголовок поперёк и сдвинутый кадр */
+    .comp-sloy {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: clamp(24px, 4vw, 56px);
+      align-items: stretch;
+    }
+
+    .comp-sloy .left-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-top: 2px solid var(--ink);
+      padding-top: 20px;
+    }
+
+    .comp-sloy .meta-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .comp-sloy .bottom-block {
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    .comp-sloy .plate-wrap {
+      position: relative;
+      padding-top: 24px;
+    }
+
+    .comp-sloy .reg-tag {
+      position: absolute;
+      top: 0;
+      right: 14px;
+      font: 10px var(--mono);
+      letter-spacing: 0.14em;
+      color: var(--red);
+      text-transform: uppercase;
+    }
+
+    /* 05. Контур — Книжно-архивный разворот с вертикальной разделительной линией */
+    .comp-kontur {
+      display: grid;
+      grid-template-columns: 1.05fr 1px 0.95fr;
+      gap: clamp(24px, 4vw, 52px);
+      align-items: center;
+    }
+
+    .comp-kontur .divider {
+      width: 1px;
+      height: 100%;
+      min-height: 280px;
+      background: var(--rule-strong);
+    }
+
+    .comp-kontur .info {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .comp-kontur .dossier-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 10px;
+    }
+
+    .comp-kontur .proof-mark {
+      width: 96px;
+      height: 96px;
+      border: 1px solid var(--red);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      font: 9px/1.35 var(--mono);
+      letter-spacing: 0.12em;
+      color: var(--red);
+      transform: rotate(-9deg);
+      margin-top: 6px;
+      mix-blend-mode: multiply;
+    }
+
+    /* 06. VÉLOCITY — Выразительный финал номера (Feature Spread) */
+    .spread-velocity {
+      padding-top: clamp(68px, 9vw, 120px);
+    }
+
+    .comp-velocity-head {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(24px, 4vw, 60px);
+      align-items: end;
+      margin-bottom: 34px;
+    }
+
+    .comp-velocity-head .proj-title {
+      font-size: clamp(44px, 6.8vw, 96px);
+      letter-spacing: -0.055em;
+    }
+
+    .comp-velocity-head .feature-kicker {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .comp-velocity-head .feature-kicker span:last-child {
+      font: 10px var(--mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: 1px solid var(--red);
+      color: var(--red);
+      padding: 3px 8px;
+    }
+
+    .comp-velocity-right {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      border-left: 1px solid var(--red);
+      padding-left: clamp(18px, 2.5vw, 32px);
+    }
+
+    .velocity-frame {
+      position: relative;
+      padding: 16px;
+      border: 1px solid var(--rule);
+    }
+
+    .velocity-frame .crosshair {
+      position: absolute;
+      font: 14px var(--mono);
+      color: var(--red);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .velocity-frame .crosshair.tl { top: -8px; left: -6px; }
+    .velocity-frame .crosshair.tr { top: -8px; right: -6px; }
+    .velocity-frame .crosshair.bl { bottom: -8px; left: -6px; }
+    .velocity-frame .crosshair.br { bottom: -8px; right: -6px; }
+
+    .velocity-foot {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font: 11px var(--mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    /* Колофон / архивный список внизу */
+    .colophon {
+      margin-top: clamp(32px, 5vw, 60px);
+      border-top: 2px solid var(--ink);
+      padding: clamp(44px, 6vw, 76px) 0 clamp(36px, 5vw, 56px);
+    }
+
+    .colophon-grid {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: clamp(28px, 5vw, 72px);
+      align-items: start;
+    }
+
+    .colophon h2 {
+      margin: 10px 0 14px;
+      font: 600 clamp(28px, 3.8vw, 48px)/1.02 var(--serif);
+      letter-spacing: -0.02em;
+    }
+
+    .colophon-note {
+      font-size: 14px;
+      color: var(--ink-soft);
+      max-width: 360px;
+    }
+
+    .archive-table {
+      border-top: 1px solid var(--rule-strong);
+    }
+
+    .archive-row {
+      display: grid;
+      grid-template-columns: 44px 1fr auto 24px;
+      gap: 14px;
+      align-items: center;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--rule);
+      transition: padding-left 0.25s ease, color 0.25s ease;
+    }
+
+    .archive-row:hover {
+      padding-left: 8px;
+      color: var(--red);
+    }
+
+    .archive-row .n {
+      font: 11px var(--mono);
+      color: var(--red);
+    }
+
+    .archive-row strong {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .archive-row span.cat {
+      font: 11px var(--mono);
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--rule);
+      padding: 20px 0 34px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      font: 11px var(--mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .site-footer strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* Аккуратный кастомный курсор для ПК */
+    .cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 120;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .cursor.visible {
+      opacity: 1;
+    }
+
+    .cursor-ring {
+      width: 14px;
+      height: 14px;
+      border: 1.5px solid var(--red);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      transition:
+        width 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        background 0.22s ease;
+    }
+
+    .cursor-label {
+      display: none;
+      font: 500 9px var(--mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #f8f7f4;
+    }
+
+    .cursor.is-link .cursor-ring {
+      width: 56px;
+      height: 56px;
+      background: rgba(198, 54, 38, 0.9);
+      border-color: var(--red);
+    }
+
+    .cursor.is-link .cursor-label {
+      display: block;
+    }
+
+    /* Адаптив для планшетов */
+    @media (max-width: 1020px) {
+      .side-tracker {
+        display: none;
+      }
+
+      .cover-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .cover-aside {
+        border-left: 0;
+        border-top: 1px solid var(--rule);
+        padding-left: 0;
+        padding-top: 22px;
+      }
+
+      .toc-strip {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px 18px;
+      }
+
+      .toc-item:nth-child(3n) {
+        border-right: 0;
+      }
+
+      .comp-pulse,
+      .comp-sloy,
+      .comp-velocity-head,
+      .colophon-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .comp-tochny {
+        grid-template-columns: 44px 1fr;
+      }
+
+      .comp-tochny .plate {
+        grid-column: 1 / -1;
+      }
+
+      .comp-sprint .top-banner {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .comp-sprint .body-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .comp-kontur {
+        grid-template-columns: 1fr;
+      }
+
+      .comp-kontur .divider {
+        display: none;
+      }
+
+      .comp-velocity-right {
+        border-left: 0;
+        padding-left: 0;
+        border-top: 1px solid var(--red);
+        padding-top: 18px;
+      }
+    }
+
+    /* Адаптив для смартфонов */
+    @media (max-width: 680px) {
+      .folio-inner {
+        grid-template-columns: 1fr auto;
+        height: 62px;
+      }
+
+      .folio-status,
+      .folio-nav {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: inline-block;
+      }
+
+      .cover-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        font-size: 10px;
+      }
+
+      .toc-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .toc-item:nth-child(3n) {
+        border-right: 1px solid var(--rule);
+      }
+
+      .toc-item:nth-child(2n) {
+        border-right: 0;
+      }
+
+      .comp-tochny {
+        grid-template-columns: 1fr;
+      }
+
+      .comp-tochny .rail-no {
+        writing-mode: horizontal-tb;
+        transform: none;
+        border-left: 0;
+        border-bottom: 1px solid var(--red);
+        padding-left: 0;
+        padding-bottom: 6px;
+      }
+
+      .velocity-frame {
+        padding: 10px;
+      }
+
+      .archive-row {
+        grid-template-columns: 36px 1fr 20px;
+      }
+
+      .archive-row span.cat {
+        grid-column: 2;
+        margin-top: -6px;
+      }
+
+      .archive-row span.arr {
+        grid-column: 3;
+        grid-row: 1;
+      }
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .cursor {
+        display: none !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto !important;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+
+      .title-word,
+      .title-subline,
+      .cover-aside,
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .anim-rule {
+        transform: scaleX(1) !important;
+      }
+
+      .editorial-underline path {
+        stroke-dashoffset: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="paper-sheet" aria-hidden="true"></div>
+  <div class="press-marks" aria-hidden="true">
+    <span class="press-rail left"></span>
+    <span class="press-rail right"></span>
+  </div>
+
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <div class="cursor-ring">
+      <span class="cursor-label">Открыть</span>
+    </div>
+  </div>
+
+  <header class="folio-header">
+    <div class="wrap folio-inner">
+      <a class="folio-brand" href="#cover">
+        <span class="folio-dot"></span>
+        <span>Kwork Portfolio</span>
+      </a>
+
+      <div class="folio-status" aria-live="polite">
+        FOLIO <b id="folio-now">00 / COVER</b>
+      </div>
+
+      <nav class="folio-nav" aria-label="Разделы портфолио">
+        <a href="#cover" data-nav="cover">Обложка</a>
+        <a href="#work-01" data-nav="works">Проекты 01–06</a>
+        <a href="#colophon" data-nav="colophon">Индекс</a>
+      </nav>
+
+      <button
+        class="mobile-menu-btn"
+        id="mobile-menu-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        Индекс ☰
+      </button>
+    </div>
+
+    <nav class="mobile-drawer" id="mobile-drawer" aria-label="Мобильная навигация">
+      <a href="#cover"><span>Обложка</span><span>00</span></a>
+      <a href="#work-01"><span>PulseBot</span><span>01</span></a>
+      <a href="#work-02"><span>Точный ход</span><span>02</span></a>
+      <a href="#work-03"><span>Спринт.Практикум</span><span>03</span></a>
+      <a href="#work-04"><span>Слой</span><span>04</span></a>
+      <a href="#work-05"><span>Контур</span><span>05</span></a>
+      <a href="#work-06"><span>VÉLOCITY</span><span>06</span></a>
+    </nav>
+  </header>
+
+  <nav class="side-tracker" id="side-tracker" aria-label="Навигация по выпускам">
+    <a href="#cover" class="active" data-folio="00 / COVER">
+      <span class="num">00</span><span class="pip"></span>
+    </a>
+    <a href="#work-01" data-folio="01 / PULSEBOT">
+      <span class="num">01</span><span class="pip"></span>
+    </a>
+    <a href="#work-02" data-folio="02 / ТОЧНЫЙ ХОД">
+      <span class="num">02</span><span class="pip"></span>
+    </a>
+    <a href="#work-03" data-folio="03 / СПРИНТ">
+      <span class="num">03</span><span class="pip"></span>
+    </a>
+    <a href="#work-04" data-folio="04 / СЛОЙ">
+      <span class="num">04</span><span class="pip"></span>
+    </a>
+    <a href="#work-05" data-folio="05 / КОНТУР">
+      <span class="num">05</span><span class="pip"></span>
+    </a>
+    <a href="#work-06" data-folio="06 / VÉLOCITY">
+      <span class="num">06</span><span class="pip"></span>
+    </a>
+  </nav>
+
+  <main>
+    <section class="cover" id="cover" data-folio="00 / COVER" data-group="cover">
+      <div class="wrap">
+        <div class="cover-meta">
+          <span class="mark">Web Design Anthology · 06 Works</span>
+          <span>Print Proof Edition · GitHub Pages</span>
+        </div>
+
+        <div class="cover-grid">
+          <div>
+            <h1 class="cover-title">
+              <span class="title-line"><span class="title-word">KWORK</span></span>
+              <span class="title-line"><span class="title-word">PORTFOLIO</span></span>
+            </h1>
+            <p class="title-subline">
+              Websites with their
+              <span>
+                own character.
+                <svg class="editorial-underline" viewBox="0 0 260 14" aria-hidden="true">
+                  <path d="M2 10 Q 95 2, 256 7" />
+                </svg>
+              </span>
+            </p>
+          </div>
+
+          <aside class="cover-aside">
+            <span class="editor-note">Редакторский отбор · 01—06</span>
+            <p class="cover-desc">
+              Коллекция демонстрационных веб-проектов с индивидуальными
+              визуальными концепциями, дизайн-системами и интерактивными
+              решениями.
+            </p>
+            <a class="cover-cta" href="#work-01" data-cursor="Изучить">
+              Смотреть выпуски <span class="arrow">↓</span>
+            </a>
+          </aside>
+        </div>
+
+        <div class="toc-strip" aria-label="Быстрый переход к проектам">
+          <a class="toc-item" href="#work-01">
+            <span>01 / IT-продукт</span>
+            <strong>PulseBot</strong>
+            <small>Telegram-процессы</small>
+          </a>
+          <a class="toc-item" href="#work-02">
+            <span>02 / Сервис</span>
+            <strong>Точный ход</strong>
+            <small>Мастерская</small>
+          </a>
+          <a class="toc-item" href="#work-03">
+            <span>03 / Образование</span>
+            <strong>Спринт.Практикум</strong>
+            <small>14-дневный интенсив</small>
+          </a>
+          <a class="toc-item" href="#work-04">
+            <span>04 / Студия</span>
+            <strong>Слой</strong>
+            <small>Веб-проектирование</small>
+          </a>
+          <a class="toc-item" href="#work-05">
+            <span>05 / Бюро</span>
+            <strong>Контур</strong>
+            <small>Разбор задач</small>
+          </a>
+          <a class="toc-item" href="#work-06">
+            <span>06 / Automotive</span>
+            <strong>VÉLOCITY</strong>
+            <small>Gallery Edition</small>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="spreads wrap">
+      <!-- 01. PulseBot -->
+      <article
+        class="spread reveal"
+        id="work-01"
+        data-folio="01 / PULSEBOT"
+        data-group="works"
+      >
+        <div class="comp-pulse">
+          <a
+            class="plate"
+            href="PulseBot-preview.html"
+            aria-label="Открыть проект PulseBot"
+            data-cursor="Открыть"
+          >
+            <div class="plate-viewport" style="background: #10151d;">
+              <iframe
+                src="PulseBot-preview.html"
+                title="Живое превью PulseBot"
+                loading="lazy"
+                tabindex="-1"
+                aria-hidden="true"
+              ></iframe>
+            </div>
+            <span class="plate-badge">Live Preview · 01</span>
+          </a>
+
+          <div class="info">
+            <div class="head-row">
+              <span class="proj-num">№ 01</span>
+              <span class="proj-cat">Сайт IT-продукта</span>
+            </div>
+            <div class="anim-rule"></div>
+            <h2 class="proj-title">Pulse<em>Bot</em></h2>
+            <p class="proj-desc">
+              Тёмный телеметрический интерфейс для автоматизации рабочих
+              процессов в Telegram: живой макет переписки, сценарии событий и
+              тарифная сетка.
+            </p>
+            <div class="spec-list">
+              Тёмный UI · Лаймовый акцент · Демо-консоль
+            </div>
+            <span class="margin-note">
+              «Прозрачная подача сложного B2B-инструмента»
+            </span>
+            <div>
+              <a class="open-link" href="PulseBot-preview.html" data-cursor="Открыть">
+                Открыть проект <span class="arr">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02. Точный ход -->
+      <article
+        class="spread reveal"
+        id="work-02"
+        data-folio="02 / ТОЧНЫЙ ХОД"
+        data-group="works"
+      >
+        <div class="comp-tochny">
+          <div class="rail-no">ISSUE № 02 · WORKSHOP</div>
+
+          <div class="info">
+            <span class="proj-cat">Сайт сервисной мастерской</span>
+            <h2 class="proj-title">Точный<br><em>ход</em></h2>
+            <div class="anim-rule"></div>
+            <p class="proj-desc">
+              Чертёжная эстетика сервисного бюро: разборный механизм на первом
+              экране, аккордеон прайса, пошаговый регламент и квитанция обращения.
+            </p>
+            <span class="stamp">Смета до ремонта</span>
+            <span class="margin-note">
+              Графика, которая объясняет принцип работы с первого взгляда.
+            </span>
+            <div>
+              <a class="open-link" href="TochnyHod-preview.html" data-cursor="Открыть">
+                Открыть проект <span class="arr">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <a
+            class="plate"
+            href="TochnyHod-preview.html"
+            aria-label="Открыть проект Точный ход"
+            data-cursor="Открыть"
+          >
+            <div class="plate-viewport" style="background: #171717;">
+              <iframe
+                src="TochnyHod-preview.html"
+                title="Живое превью Точный ход"
+                loading="lazy"
+                tabindex="-1"
+                aria-hidden="true"
+              ></iframe>
+            </div>
+            <span class="plate-badge">Live Preview · 02</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- 03. Спринт.Практикум -->
+      <article
+        class="spread reveal"
+        id="work-03"
+        data-folio="03 / СПРИНТ"
+        data-group="works"
+      >
+        <div class="comp-sprint">
+          <div class="top-banner">
+            <span class="proj-num">№ 03 · INTENSIVE</span>
+            <h2 class="proj-title">Спринт.<em>Практикум</em></h2>
+            <span class="proj-cat" style="text-align: right;">Сайт онлайн-школы</span>
+          </div>
+
+          <div class="body-grid">
+            <div class="callout">
+              <span class="margin-note">
+                Интерактивная доска маршрута на 14 дней
+              </span>
+            </div>
+
+            <a
+              class="plate"
+              href="SprintPracticum-preview.html"
+              aria-label="Открыть проект Спринт.Практикум"
+              data-cursor="Открыть"
+            >
+              <div class="plate-viewport tall" style="background: #e8edf4;">
+                <iframe
+                  src="SprintPracticum-preview.html"
+                  title="Живое превью Спринт.Практикум"
+                  loading="lazy"
+                  tabindex="-1"
+                  aria-hidden="true"
+                ></iframe>
+              </div>
+              <span class="plate-badge">Live Preview · 03</span>
+            </a>
+
+            <div class="side-copy">
+              <div class="anim-rule"></div>
+              <p class="proj-desc">
+                Светлая рабочая тетрадь двухнедельного интенсива: шкала этапов
+                по дням, структура обучения и выбор формата с автозаполнением
+                анкеты.
+              </p>
+              <a
+                class="open-link"
+                href="SprintPracticum-preview.html"
+                data-cursor="Открыть"
+              >
+                Открыть проект <span class="arr">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 04. Слой -->
+      <article
+        class="spread reveal"
+        id="work-04"
+        data-folio="04 / СЛОЙ"
+        data-group="works"
+      >
+        <div class="comp-sloy">
+          <div class="left-col">
+            <div>
+              <div class="meta-line">
+                <span class="proj-num">№ 04</span>
+                <span class="proj-cat">Сайт цифровой студии</span>
+              </div>
+              <h2 class="proj-title">Слой —<br><em>система</em></h2>
+            </div>
+
+            <div class="bottom-block">
+              <p class="proj-desc">
+                Независимая студия веб-проектирования, построенная вокруг
+                12-колоночной архитектурной сетки, чёткой типографики и наглядных
+                пакетов разработки.
+              </p>
+              <span class="margin-note">
+                Минимум декора — максимум структуры.
+              </span>
+              <a class="open-link" href="Sloy—preview.html" data-cursor="Открыть">
+                Открыть проект <span class="arr">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="plate-wrap">
+            <span class="reg-tag">FIG. 04 / 12-COL SYSTEM</span>
+            <a
+              class="plate"
+              href="Sloy—preview.html"
+              aria-label="Открыть проект Слой"
+              data-cursor="Открыть"
+            >
+              <div class="plate-viewport" style="background: #eeeae1;">
+                <iframe
+                  src="Sloy—preview.html"
+                  title="Живое превью Слой"
+                  loading="lazy"
+                  tabindex="-1"
+                  aria-hidden="true"
+                ></iframe>
+              </div>
+              <span class="plate-badge">Live Preview · 04</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 05. Контур -->
+      <article
+        class="spread reveal"
+        id="work-05"
+        data-folio="05 / КОНТУР"
+        data-group="works"
+      >
+        <div class="comp-kontur">
+          <a
+            class="plate"
+            href="Kontur-preview.html"
+            aria-label="Открыть проект Контур"
+            data-cursor="Открыть"
+          >
+            <div class="plate-viewport" style="background: #211b1d;">
+              <iframe
+                src="Kontur-preview.html"
+                title="Живое превью Контур"
+                loading="lazy"
+                tabindex="-1"
+                aria-hidden="true"
+              ></iframe>
+            </div>
+            <span class="plate-badge">Live Preview · 05</span>
+          </a>
+
+          <div class="divider" aria-hidden="true"></div>
+
+          <div class="info">
+            <div class="dossier-head">
+              <span class="proj-num">№ 05</span>
+              <span class="proj-cat">Сайт аналитического бюро</span>
+            </div>
+            <h2 class="proj-title"><em>Контур</em></h2>
+            <p class="proj-desc">
+              Книжно-бумажная эстетика консультационного бюро в глубоком
+              бордовом тоне: досье на первом экране, ответы на частые вопросы и
+              бриф-анкета.
+            </p>
+            <div class="proof-mark">CASE<br>FILE<br>№ 05</div>
+            <div>
+              <a class="open-link" href="Kontur-preview.html" data-cursor="Открыть">
+                Открыть проект <span class="arr">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 06. VÉLOCITY — Выразительный финал -->
+      <article
+        class="spread spread-velocity reveal"
+        id="work-06"
+        data-folio="06 / VÉLOCITY"
+        data-group="works"
+      >
+        <div class="comp-velocity-head">
+          <div>
+            <div class="feature-kicker">
+              <span class="proj-num">№ 06 · FEATURE EDITION</span>
+              <span>Automotive Gallery</span>
+            </div>
+            <h2 class="proj-title">VÉLOCITY</h2>
+          </div>
+
+          <div class="comp-velocity-right">
+            <p class="proj-desc">
+              Независимая автомобильная галерея: нестандартная боковая
+              навигация, фильтрация коллекции по характеру машин, детальные
+              модальные карточки и журнальный ритм.
+            </p>
+            <div>
+              <a
+                class="open-link"
+                href="velocity-automotive-gallery.html"
+                data-cursor="Открыть"
+              >
+                Открыть проект <span class="arr">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="velocity-frame">
+          <span class="crosshair tl" aria-hidden="true">+</span>
+          <span class="crosshair tr" aria-hidden="true">+</span>
+          <span class="crosshair bl" aria-hidden="true">+</span>
+          <span class="crosshair br" aria-hidden="true">+</span>
+
+          <a
+            class="plate"
+            href="velocity-automotive-gallery.html"
+            aria-label="Открыть проект VÉLOCITY — Automotive Gallery"
+            data-cursor="Открыть"
+          >
+            <div class="plate-viewport wide" style="background: #0b0c0d;">
+              <iframe
+                src="velocity-automotive-gallery.html"
+                title="Живое превью VÉLOCITY"
+                loading="lazy"
+                tabindex="-1"
+                aria-hidden="true"
+              ></iframe>
+            </div>
+            <span class="plate-badge">Live Preview · 06</span>
+          </a>
+        </div>
+
+        <div class="velocity-foot">
+          <span>Full-screen Atlas · Live Filters · Custom Cursor</span>
+          <span class="margin-note">Заключительный разворот номера</span>
+        </div>
+      </article>
+    </div>
+
+    <!-- Колофон / сводный индекс всех 6 проектов -->
+    <section class="colophon wrap reveal" id="colophon" data-folio="INDEX / 01–06" data-group="colophon">
+      <div class="colophon-grid">
+        <div>
+          <span class="proj-num">COLOPHON · INDEX</span>
+          <h2>Все шесть<br>выпусков номера.</h2>
+          <p class="colophon-note">
+            Каждый макет открывается как самостоятельный демонстрационный сайт
+            с собственной композицией, типографикой и интерактивными сценариями.
+          </p>
+        </div>
+
+        <div class="archive-table">
+          <a class="archive-row" href="PulseBot-preview.html">
+            <span class="n">01</span>
+            <strong>PulseBot</strong>
+            <span class="cat">IT-продукт</span>
+            <span class="arr">↗</span>
+          </a>
+          <a class="archive-row" href="TochnyHod-preview.html">
+            <span class="n">02</span>
+            <strong>Точный ход</strong>
+            <span class="cat">Сервисная мастерская</span>
+            <span class="arr">↗</span>
+          </a>
+          <a class="archive-row" href="SprintPracticum-preview.html">
+            <span class="n">03</span>
+            <strong>Спринт.Практикум</strong>
+            <span class="cat">Онлайн-школа</span>
+            <span class="arr">↗</span>
+          </a>
+          <a class="archive-row" href="Sloy—preview.html">
+            <span class="n">04</span>
+            <strong>Слой</strong>
+            <span class="cat">Цифровая студия</span>
+            <span class="arr">↗</span>
+          </a>
+          <a class="archive-row" href="Kontur-preview.html">
+            <span class="n">05</span>
+            <strong>Контур</strong>
+            <span class="cat">Аналитическое бюро</span>
+            <span class="arr">↗</span>
+          </a>
+          <a class="archive-row" href="velocity-automotive-gallery.html">
+            <span class="n">06</span>
+            <strong>VÉLOCITY — Automotive Gallery</strong>
+            <span class="cat">Automotive Gallery</span>
+            <span class="arr">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">
+    <strong>KWORK PORTFOLIO · Kuro101maku</strong>
+    <span>Websites with their own character · 2026</span>
+    <span>Printed Paper Edition</span>
+  </footer>
+
+  <script>
+    (function () {
+      const cover = document.getElementById('cover');
+      const progressBar = document.getElementById('scroll-progress');
+      const folioLabel = document.getElementById('folio-now');
+
+      // Последовательное появление обложки после загрузки
+      requestAnimationFrame(() => {
+        cover.classList.add('is-ready');
+      });
+
+      // Точное масштабирование живых превью-iframe под любую ширину контейнера
+      const viewports = [...document.querySelectorAll('.plate-viewport')];
+
+      function fitIframe(viewport) {
+        const frame = viewport.querySelector('iframe');
+        if (!frame) return;
+
+        let baseWidth = 1360;
+        if (viewport.classList.contains('tall')) baseWidth = 1200;
+        if (viewport.classList.contains('wide')) baseWidth = 1440;
+
+        const scale = viewport.clientWidth / baseWidth;
+        frame.style.transform = 'scale(' + scale.toFixed(4) + ')';
+      }
+
+      if ('ResizeObserver' in window) {
+        const resizeObserver = new ResizeObserver(entries => {
+          entries.forEach(entry => fitIframe(entry.target));
+        });
+        viewports.forEach(vp => resizeObserver.observe(vp));
+      } else {
+        const refitAll = () => viewports.forEach(fitIframe);
+        refitAll();
+        window.addEventListener('resize', refitAll);
+      }
+
+      // Появление разворотов и анимация линий при прокрутке
+      const revealItems = [...document.querySelectorAll('.reveal')];
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14 });
+
+      revealItems.forEach(el => revealObserver.observe(el));
+
+      // Отслеживание текущего раздела / проекта для шапки и боковой шкалы
+      const sections = [...document.querySelectorAll('[data-folio]')];
+      const sideLinks = [...document.querySelectorAll('#side-tracker a')];
+      const topNavLinks = [...document.querySelectorAll('.folio-nav a')];
+
+      const sectionObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+
+          const id = '#' + entry.target.id;
+          const folio = entry.target.dataset.folio;
+          const group = entry.target.dataset.group;
+
+          if (folio && folioLabel) {
+            folioLabel.textContent = folio;
+          }
+
+          sideLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === id);
+          });
+
+          topNavLinks.forEach(link => {
+            link.classList.toggle('active', link.dataset.nav === group);
+          });
+        });
+      }, { rootMargin: '-38% 0px -48% 0px' });
+
+      sections.forEach(sec => sectionObserver.observe(sec));
+
+      // Полоса прогресса прокрутки
+      function updateScrollProgress() {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+        progressBar.style.width = pct.toFixed(2) + '%';
+      }
+
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+      updateScrollProgress();
+
+      // Мобильное меню индекса
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const drawer = document.getElementById('mobile-drawer');
+
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', () => {
+          const isOpen = drawer.classList.toggle('open');
+          menuBtn.setAttribute('aria-expanded', String(isOpen));
+          menuBtn.textContent = isOpen ? 'Закрыть ×' : 'Индекс ☰';
+        });
+
+        drawer.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => {
+            drawer.classList.remove('open');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            menuBtn.textContent = 'Индекс ☰';
+          });
+        });
+      }
+
+      // Аккуратный кастомный курсор только для устройств с точным указателем
+      const cursor = document.getElementById('cursor');
+      const finePointer = window.matchMedia('(pointer: fine)').matches;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (cursor && finePointer && !reducedMotion) {
+        const cursorLabel = cursor.querySelector('.cursor-label');
+
+        window.addEventListener('mousemove', event => {
+          cursor.style.left = event.clientX + 'px';
+          cursor.style.top = event.clientY + 'px';
+          cursor.classList.add('visible');
+        }, { passive: true });
+
+        document.addEventListener('mouseleave', () => {
+          cursor.classList.remove('visible');
+        });
+
+        const interactiveTargets = document.querySelectorAll('a, button');
+        interactiveTargets.forEach(el => {
+          el.addEventListener('mouseenter', () => {
+            if (el.dataset.cursor) {
+              cursorLabel.textContent = el.dataset.cursor;
+              cursor.classList.add('is-link');
+            }
+          });
+          el.addEventListener('mouseleave', () => {
+            cursor.classList.remove('is-link');
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
