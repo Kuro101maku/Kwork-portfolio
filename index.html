@@ -43,10 +43,11 @@
 
     body {
       margin: 0;
-      background-color: var(--paper-base);
+      background: transparent;
       color: var(--ink);
       font: 16px/1.6 var(--sans);
       overflow-x: hidden;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -73,7 +74,9 @@
     .paper-sheet {
       position: fixed;
       inset: 0;
-      z-index: -3;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
       pointer-events: none;
       background-color: var(--paper-base);
       background-image: url("./journal/paper-texture.png");
@@ -86,7 +89,7 @@
     .press-marks {
       position: fixed;
       inset: 0;
-      z-index: -2;
+      z-index: 1;
       pointer-events: none;
     }
 
@@ -104,6 +107,12 @@
 
     .press-rail.right {
       right: var(--gutter);
+    }
+
+    main,
+    .site-footer {
+      position: relative;
+      z-index: 2;
     }
 
     .wrap {
@@ -129,7 +138,7 @@
       top: 0;
       z-index: 60;
       border-bottom: 1px solid var(--rule);
-      background: rgba(235, 234, 230, 0.72);
+      background: rgba(235, 234, 230, 0.68);
       backdrop-filter: blur(6px);
     }
 
@@ -226,7 +235,7 @@
       display: none;
       border-top: 1px solid var(--rule);
       padding: 14px var(--gutter) 18px;
-      background: rgba(235, 234, 230, 0.94);
+      background: rgba(235, 234, 230, 0.92);
     }
 
     .mobile-drawer.open {
@@ -431,7 +440,6 @@
       padding: 4px 10px;
       transform: rotate(-1.5deg);
       margin-bottom: 18px;
-      mix-blend-mode: multiply;
     }
 
     .cover-desc {
@@ -594,7 +602,6 @@
     .margin-note {
       font: italic 400 14px/1.45 var(--serif);
       color: var(--red);
-      mix-blend-mode: multiply;
     }
 
     .open-link {
@@ -738,7 +745,7 @@
 
     /* ---------- 6 уникальных композиций для 6 проектов ---------- */
 
-    /* 01. PulseBot — Широкий журнальный разворот слева, колонка метаданных справа */
+    /* 01. PulseBot */
     .comp-pulse {
       display: grid;
       grid-template-columns: 1.32fr 0.68fr;
@@ -770,7 +777,7 @@
       letter-spacing: 0.08em;
     }
 
-    /* 02. Точный ход — Редакционная инверсия: слева узкий индекс + текст, справа плашка */
+    /* 02. Точный ход */
     .comp-tochny {
       display: grid;
       grid-template-columns: 76px 0.8fr 1.2fr;
@@ -805,10 +812,9 @@
       font: 10px var(--mono);
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      mix-blend-mode: multiply;
     }
 
-    /* 03. Спринт.Практикум — Смещённая асимметрия: заголовок наверху, узкий 4:3 макет */
+    /* 03. Спринт.Практикум */
     .comp-sprint .top-banner {
       display: grid;
       grid-template-columns: 0.35fr 1fr 0.45fr;
@@ -837,7 +843,7 @@
       padding-bottom: 10px;
     }
 
-    /* 04. Слой — Архитектурная модульная сетка: крупный заголовок поперёк и сдвинутый кадр */
+    /* 04. Слой */
     .comp-sloy {
       display: grid;
       grid-template-columns: 0.92fr 1.08fr;
@@ -883,7 +889,7 @@
       text-transform: uppercase;
     }
 
-    /* 05. Контур — Книжно-архивный разворот с вертикальной разделительной линией */
+    /* 05. Контур */
     .comp-kontur {
       display: grid;
       grid-template-columns: 1.05fr 1px 0.95fr;
@@ -925,10 +931,9 @@
       color: var(--red);
       transform: rotate(-9deg);
       margin-top: 6px;
-      mix-blend-mode: multiply;
     }
 
-    /* 06. VÉLOCITY — Выразительный финал номера (Feature Spread) */
+    /* 06. VÉLOCITY */
     .spread-velocity {
       padding-top: clamp(68px, 9vw, 120px);
     }
@@ -1463,13 +1468,13 @@
         <div class="comp-pulse">
           <a
             class="plate"
-            href="preview/PulseBot-preview.html"
+            href="PulseBot-preview.html"
             aria-label="Открыть проект PulseBot"
             data-cursor="Открыть"
           >
             <div class="plate-viewport" style="background: #10151d;">
               <iframe
-                src="preview/PulseBot-preview.html"
+                src="PulseBot-preview.html"
                 title="Живое превью PulseBot"
                 loading="lazy"
                 tabindex="-1"
@@ -1498,7 +1503,7 @@
               «Прозрачная подача сложного B2B-инструмента»
             </span>
             <div>
-              <a class="open-link" href="preview/PulseBot-preview.html" data-cursor="Открыть">
+              <a class="open-link" href="PulseBot-preview.html" data-cursor="Открыть">
                 Открыть проект <span class="arr">↗</span>
               </a>
             </div>
@@ -1529,7 +1534,7 @@
               Графика, которая объясняет принцип работы с первого взгляда.
             </span>
             <div>
-              <a class="open-link" href="preview/TochnyHod-preview.html" data-cursor="Открыть">
+              <a class="open-link" href="TochnyHod-preview.html" data-cursor="Открыть">
                 Открыть проект <span class="arr">↗</span>
               </a>
             </div>
@@ -1537,13 +1542,13 @@
 
           <a
             class="plate"
-            href="preview/TochnyHod-preview.html"
+            href="TochnyHod-preview.html"
             aria-label="Открыть проект Точный ход"
             data-cursor="Открыть"
           >
             <div class="plate-viewport" style="background: #171717;">
               <iframe
-                src="preview/TochnyHod-preview.html"
+                src="TochnyHod-preview.html"
                 title="Живое превью Точный ход"
                 loading="lazy"
                 tabindex="-1"
@@ -1578,13 +1583,13 @@
 
             <a
               class="plate"
-              href="preview/SprintPracticum-preview.html"
+              href="SprintPracticum-preview.html"
               aria-label="Открыть проект Спринт.Практикум"
               data-cursor="Открыть"
             >
               <div class="plate-viewport tall" style="background: #e8edf4;">
                 <iframe
-                  src="preview/SprintPracticum-preview.html"
+                  src="SprintPracticum-preview.html"
                   title="Живое превью Спринт.Практикум"
                   loading="lazy"
                   tabindex="-1"
@@ -1603,7 +1608,7 @@
               </p>
               <a
                 class="open-link"
-                href="preview/SprintPracticum-preview.html"
+                href="SprintPracticum-preview.html"
                 data-cursor="Открыть"
               >
                 Открыть проект <span class="arr">↗</span>
@@ -1639,7 +1644,7 @@
               <span class="margin-note">
                 Минимум декора — максимум структуры.
               </span>
-              <a class="open-link" href="preview/Sloy—preview.html" data-cursor="Открыть">
+              <a class="open-link" href="Sloy—preview.html" data-cursor="Открыть">
                 Открыть проект <span class="arr">↗</span>
               </a>
             </div>
@@ -1649,13 +1654,13 @@
             <span class="reg-tag">FIG. 04 / 12-COL SYSTEM</span>
             <a
               class="plate"
-              href="preview/Sloy—preview.html"
+              href="Sloy—preview.html"
               aria-label="Открыть проект Слой"
               data-cursor="Открыть"
             >
               <div class="plate-viewport" style="background: #eeeae1;">
                 <iframe
-                  src="preview/Sloy—preview.html"
+                  src="Sloy—preview.html"
                   title="Живое превью Слой"
                   loading="lazy"
                   tabindex="-1"
@@ -1678,13 +1683,13 @@
         <div class="comp-kontur">
           <a
             class="plate"
-            href="preview/Kontur-preview.html"
+            href="Kontur-preview.html"
             aria-label="Открыть проект Контур"
             data-cursor="Открыть"
           >
             <div class="plate-viewport" style="background: #211b1d;">
               <iframe
-                src="preview/Kontur-preview.html"
+                src="Kontur-preview.html"
                 title="Живое превью Контур"
                 loading="lazy"
                 tabindex="-1"
@@ -1709,7 +1714,7 @@
             </p>
             <div class="proof-mark">CASE<br>FILE<br>№ 05</div>
             <div>
-              <a class="open-link" href="preview/Kontur-preview.html" data-cursor="Открыть">
+              <a class="open-link" href="Kontur-preview.html" data-cursor="Открыть">
                 Открыть проект <span class="arr">↗</span>
               </a>
             </div>
@@ -1742,7 +1747,7 @@
             <div>
               <a
                 class="open-link"
-                href="preview/velocity-automotive-gallery.html"
+                href="velocity-automotive-gallery.html"
                 data-cursor="Открыть"
               >
                 Открыть проект <span class="arr">↗</span>
@@ -1759,13 +1764,13 @@
 
           <a
             class="plate"
-            href="preview/velocity-automotive-gallery.html"
+            href="velocity-automotive-gallery.html"
             aria-label="Открыть проект VÉLOCITY — Automotive Gallery"
             data-cursor="Открыть"
           >
             <div class="plate-viewport wide" style="background: #0b0c0d;">
               <iframe
-                src="preview/velocity-automotive-gallery.html"
+                src="velocity-automotive-gallery.html"
                 title="Живое превью VÉLOCITY"
                 loading="lazy"
                 tabindex="-1"
@@ -1796,37 +1801,37 @@
         </div>
 
         <div class="archive-table">
-          <a class="archive-row" href="preview/PulseBot-preview.html">
+          <a class="archive-row" href="PulseBot-preview.html">
             <span class="n">01</span>
             <strong>PulseBot</strong>
             <span class="cat">IT-продукт</span>
             <span class="arr">↗</span>
           </a>
-          <a class="archive-row" href="preview/TochnyHod-preview.html">
+          <a class="archive-row" href="TochnyHod-preview.html">
             <span class="n">02</span>
             <strong>Точный ход</strong>
             <span class="cat">Сервисная мастерская</span>
             <span class="arr">↗</span>
           </a>
-          <a class="archive-row" href="preview/SprintPracticum-preview.html">
+          <a class="archive-row" href="SprintPracticum-preview.html">
             <span class="n">03</span>
             <strong>Спринт.Практикум</strong>
             <span class="cat">Онлайн-школа</span>
             <span class="arr">↗</span>
           </a>
-          <a class="archive-row" href="preview/Sloy—preview.html">
+          <a class="archive-row" href="Sloy—preview.html">
             <span class="n">04</span>
             <strong>Слой</strong>
             <span class="cat">Цифровая студия</span>
             <span class="arr">↗</span>
           </a>
-          <a class="archive-row" href="preview/Kontur-preview.html">
+          <a class="archive-row" href="Kontur-preview.html">
             <span class="n">05</span>
             <strong>Контур</strong>
             <span class="cat">Аналитическое бюро</span>
             <span class="arr">↗</span>
           </a>
-          <a class="archive-row" href="preview/velocity-automotive-gallery.html">
+          <a class="archive-row" href="velocity-automotive-gallery.html">
             <span class="n">06</span>
             <strong>VÉLOCITY — Automotive Gallery</strong>
             <span class="cat">Automotive Gallery</span>
