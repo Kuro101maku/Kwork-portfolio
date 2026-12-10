@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Telegram-боты · Интерактивные кейсы | Kwork Portfolio</title>
+  <meta
+    name="description"
+    content="Интерактивные демо Telegram-ботов: приём заявок, каталог и корзина, админ-панель и рассылки."
+  />
+  <link rel="stylesheet" href="./bots.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Навигация между разделами -->
+    <header class="top-nav">
+      <a class="brand" href="../index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Kuro101maku · Portfolio</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Разделы портфолио">
+        <a class="nav-link" href="../index.html">Сайты и лендинги</a>
+        <a class="nav-link is-active" href="./index.html" aria-current="page">Telegram-боты</a>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <!-- Заголовок и переключатель кейсов -->
+      <section class="hero-block">
+        <div class="hero-copy">
+          <span class="eyebrow">Интерактивное демо прямо в браузере</span>
+          <h1>Telegram-боты под задачи бизнеса</h1>
+          <p class="hero-subtitle">
+            Протестируйте три сценария разной сложности без перехода в мессенджер: от записи клиентов и каталога в одном окне до админ-модерации и рассылок.
+          </p>
+        </div>
+
+        <div
+          id="case-switcher"
+          class="case-switcher"
+          role="tablist"
+          aria-label="Выбор кейса Telegram-бота"
+        ></div>
+      </section>
+
+      <!-- Основная сетка: Эмулятор + Тех-описание -->
+      <section class="workspace-grid">
+        <!-- Левая колонка: Telegram-эмулятор -->
+        <div class="emulator-column">
+          <div class="tg-window" aria-label="Эмулятор Telegram-чата">
+            <!-- Шапка чата -->
+            <header class="tg-header">
+              <div class="tg-header-left">
+                <div id="tg-avatar" class="tg-avatar" aria-hidden="true">SL</div>
+                <div class="tg-peer-meta">
+                  <div class="tg-title-row">
+                    <span id="tg-title" class="tg-title">ServiceLeadBot</span>
+                    <span class="tg-verified" title="Demo Bot">✓</span>
+                  </div>
+                  <div id="tg-subtitle" class="tg-subtitle">bot</div>
+                </div>
+              </div>
+
+              <div class="tg-header-actions">
+                <button
+                  id="tg-restart-btn"
+                  class="tg-restart-btn"
+                  type="button"
+                  title="Очистить историю и запустить /start"
+                >
+                  ↻ /start
+                </button>
+              </div>
+            </header>
+
+            <!-- Панель переключения роли (активна для Кейса 03) -->
+            <div id="tg-role-bar" class="tg-role-bar" hidden></div>
+
+            <!-- Лента сообщений -->
+            <div id="tg-messages" class="tg-messages" aria-live="polite"></div>
+
+            <!-- Нижняя Reply-клавиатура (быстрые варианты) -->
+            <div id="tg-reply-keyboard" class="tg-reply-keyboard" hidden></div>
+
+            <!-- Панель ввода / Кнопка Start -->
+            <div class="tg-footer">
+              <button id="tg-start-bottom-btn" class="tg-start-bottom-btn" type="button">
+                START
+              </button>
+
+              <form id="tg-input-form" class="tg-input-form" hidden>
+                <input
+                  id="tg-input"
+                  class="tg-input"
+                  type="text"
+                  placeholder="Написать сообщение..."
+                  autocomplete="off"
+                />
+                <button id="tg-send-btn" class="tg-send-btn" type="submit" aria-label="Отправить">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                    <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+                  </svg>
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <p class="emulator-hint">
+            Совет: прямую ссылку на кейс можно скопировать из адресной строки (параметр <code>?case=...</code>).
+          </p>
+        </div>
+
+        <!-- Правая колонка: Описание для заказчика -->
+        <aside id="tech-card" class="tech-card" aria-live="polite">
+          <div class="tech-card-head">
+            <span id="tech-badge" class="tech-badge">01 · Базовый уровень</span>
+            <h2 id="tech-title" class="tech-title">Бот приёма заявок и записи</h2>
+          </div>
+
+          <div class="tech-section">
+            <h3>Какую задачу бизнеса решает</h3>
+            <p id="tech-goal" class="tech-text"></p>
+          </div>
+
+          <div class="tech-section">
+            <h3>Что можно проверить в демо</h3>
+            <ul id="tech-features" class="tech-list"></ul>
+          </div>
+
+          <div class="tech-section">
+            <h3>На чём реализуется в бою</h3>
+            <div id="tech-stack" class="tech-tags"></div>
+            <p id="tech-architecture" class="tech-note"></p>
+          </div>
+
+          <div class="tech-cta">
+            <div class="tech-cta-note">
+              Нужен бот под ваши процессы (CRM, Google Таблицы, оплата, интеграция с API)?
+            </div>
+            <a class="cta-btn" href="../index.html#contacts">Обсудить разработку</a>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <script src="./scenarios.js"></script>
+  <script src="./engine.js"></script>
+</body>
+</html>

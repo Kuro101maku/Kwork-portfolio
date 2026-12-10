@@ -1,0 +1,805 @@
+:root {
+  /* Общая витрина (спокойный тёмный интерфейс) */
+  --bg-page: #0b1017;
+  --bg-surface: #121a24;
+  --bg-surface-soft: #17212e;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --text-main: #eef3f8;
+  --text-muted: #93a3b5;
+  --accent: #5288c1;
+  --accent-hover: #6298d1;
+
+  /* Telegram Dark UI */
+  --tg-header: #17212b;
+  --tg-chat-bg: #0e1621;
+  --tg-bubble-in: #182533;
+  --tg-bubble-out: #2b5278;
+  --tg-inline-btn: rgba(82, 136, 193, 0.16);
+  --tg-inline-btn-hover: rgba(82, 136, 193, 0.28);
+  --tg-text: #f5f5f5;
+  --tg-muted: #7b8fa3;
+  --tg-border: #101923;
+
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --shadow-soft: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.page-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 20px 48px;
+}
+
+/* Верхняя навигация */
+.top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 18px;
+  margin-bottom: 28px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(82, 136, 193, 0.2);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  padding: 8px 14px;
+  border-radius: 9px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.nav-link.is-active {
+  color: var(--text-main);
+  background: rgba(82, 136, 193, 0.2);
+  border: 1px solid rgba(82, 136, 193, 0.35);
+}
+
+/* Hero и переключатель кейсов */
+.hero-block {
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #8abdf2;
+  background: rgba(82, 136, 193, 0.14);
+  border-radius: 999px;
+}
+
+.hero-copy h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  line-height: 1.2;
+}
+
+.hero-subtitle {
+  margin: 0 0 20px;
+  max-width: 720px;
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+
+.case-switcher {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.case-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 14px 16px;
+  text-align: left;
+  color: var(--text-main);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+}
+
+.case-tab:hover {
+  border-color: rgba(82, 136, 193, 0.45);
+  background: var(--bg-surface-soft);
+}
+
+.case-tab.is-active {
+  background: rgba(82, 136, 193, 0.16);
+  border-color: var(--accent);
+}
+
+.case-tab-code {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #8abdf2;
+  letter-spacing: 0.04em;
+}
+
+.case-tab-name {
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.case-tab-desc {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+}
+
+/* Основная сетка: Эмулятор + Тех-блок */
+.workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 460px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.emulator-hint {
+  margin: 10px 4px 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.emulator-hint code {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #b7d3f2;
+}
+
+/* Окно Telegram-эмулятора */
+.tg-window {
+  display: flex;
+  flex-direction: column;
+  height: 670px;
+  max-height: 82vh;
+  background: var(--tg-chat-bg);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+
+.tg-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--tg-header);
+  border-bottom: 1px solid var(--tg-border);
+}
+
+.tg-header-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.tg-avatar {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: #fff;
+  background: linear-gradient(135deg, #4b83bd, #2e5d8f);
+}
+
+.tg-peer-meta {
+  min-width: 0;
+}
+
+.tg-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tg-title {
+  font-weight: 600;
+  font-size: 0.96rem;
+  color: var(--tg-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tg-verified {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font-size: 0.65rem;
+  font-weight: 700;
+  background: #5288c1;
+  color: #fff;
+}
+
+.tg-subtitle {
+  font-size: 0.8rem;
+  color: var(--tg-muted);
+}
+
+.tg-subtitle.is-typing {
+  color: #6ab2f2;
+}
+
+.tg-restart-btn {
+  flex-shrink: 0;
+  padding: 6px 11px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #8abdf2;
+  background: rgba(82, 136, 193, 0.14);
+  border: 1px solid rgba(82, 136, 193, 0.28);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.tg-restart-btn:hover {
+  background: rgba(82, 136, 193, 0.25);
+}
+
+/* Переключатель роли (Клиент / Админ) */
+.tg-role-bar {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #141e29;
+  border-bottom: 1px solid var(--tg-border);
+}
+
+.tg-role-bar[hidden] {
+  display: none;
+}
+
+.tg-role-btn {
+  padding: 7px 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--tg-muted);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.tg-role-btn:hover {
+  color: var(--tg-text);
+}
+
+.tg-role-btn.is-active {
+  color: #fff;
+  background: rgba(82, 136, 193, 0.28);
+  border-color: rgba(106, 178, 242, 0.55);
+}
+
+/* Лента сообщений */
+.tg-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+.tg-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.tg-messages::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+/* Карточка до старта ("What can this bot do?") */
+.tg-intro-card {
+  margin: auto;
+  max-width: 88%;
+  padding: 18px 16px;
+  text-align: center;
+  background: rgba(24, 37, 51, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+}
+
+.tg-intro-card h3 {
+  margin: 0 0 8px;
+  font-size: 0.98rem;
+  color: var(--tg-text);
+}
+
+.tg-intro-card p {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--tg-muted);
+}
+
+/* Сообщения */
+.tg-msg-row {
+  display: flex;
+  flex-direction: column;
+  max-width: 88%;
+}
+
+.tg-msg-row.is-bot {
+  align-self: flex-start;
+}
+
+.tg-msg-row.is-user {
+  align-self: flex-end;
+}
+
+.tg-bubble {
+  padding: 9px 12px 7px;
+  border-radius: 13px;
+  color: var(--tg-text);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  word-wrap: break-word;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.tg-msg-row.is-bot .tg-bubble {
+  background: var(--tg-bubble-in);
+  border-bottom-left-radius: 4px;
+}
+
+.tg-msg-row.is-user .tg-bubble {
+  background: var(--tg-bubble-out);
+  border-bottom-right-radius: 4px;
+}
+
+.tg-bubble code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.28);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84em;
+  color: #a6d1ff;
+}
+
+.tg-msg-meta {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.52);
+  user-select: none;
+}
+
+.tg-edited-tag {
+  font-style: italic;
+  opacity: 0.8;
+}
+
+/* Индикатор "печатает..." */
+.tg-typing-bubble {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 11px 14px;
+  background: var(--tg-bubble-in);
+  border-radius: 13px;
+  border-bottom-left-radius: 4px;
+}
+
+.tg-typing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8aa0b8;
+  animation: tg-pulse 1.1s infinite ease-in-out;
+}
+
+.tg-typing-dot:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.tg-typing-dot:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+@keyframes tg-pulse {
+  0%, 80%, 100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+/* Inline-кнопки под пузырём */
+.tg-inline-kb {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.tg-inline-row {
+  display: flex;
+  gap: 5px;
+}
+
+.tg-inline-btn {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: #e6f0fa;
+  background: var(--tg-inline-btn);
+  border: 1px solid rgba(106, 178, 242, 0.22);
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background-color 0.16s ease, transform 0.1s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tg-inline-btn:hover:not(:disabled) {
+  background: var(--tg-inline-btn-hover);
+}
+
+.tg-inline-btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.tg-inline-btn:disabled {
+  cursor: default;
+  opacity: 0.72;
+}
+
+/* Reply-клавиатура над полем ввода */
+.tg-reply-keyboard {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  background: #131c26;
+  border-top: 1px solid var(--tg-border);
+}
+
+.tg-reply-keyboard[hidden] {
+  display: none;
+}
+
+.tg-reply-row {
+  display: flex;
+  gap: 6px;
+}
+
+.tg-reply-btn {
+  flex: 1;
+  padding: 8px 10px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--tg-text);
+  background: #1e2c3b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.tg-reply-btn:hover {
+  background: #27394c;
+}
+
+/* Нижняя панель ввода / Start */
+.tg-footer {
+  flex-shrink: 0;
+  background: var(--tg-header);
+  border-top: 1px solid var(--tg-border);
+}
+
+.tg-start-bottom-btn {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #6ab2f2;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.tg-start-bottom-btn:hover {
+  background: rgba(82, 136, 193, 0.12);
+}
+
+.tg-start-bottom-btn[hidden] {
+  display: none;
+}
+
+.tg-input-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+}
+
+.tg-input-form[hidden] {
+  display: none;
+}
+
+.tg-input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  color: var(--tg-text);
+  background: #0f1722;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.tg-input:focus {
+  border-color: rgba(106, 178, 242, 0.5);
+}
+
+.tg-input::placeholder {
+  color: var(--tg-muted);
+}
+
+.tg-send-btn {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 0;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.tg-send-btn:hover {
+  background: var(--accent-hover);
+}
+
+/* Тех-блок справа */
+.tech-card {
+  padding: 24px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.tech-card-head {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.tech-badge {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #8abdf2;
+  background: rgba(82, 136, 193, 0.14);
+  border-radius: 999px;
+}
+
+.tech-title {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.3;
+}
+
+.tech-section + .tech-section {
+  margin-top: 20px;
+}
+
+.tech-section h3 {
+  margin: 0 0 8px;
+  font-size: 0.92rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #b7c8da;
+}
+
+.tech-text {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.tech-list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--text-main);
+  font-size: 0.93rem;
+}
+
+.tech-list li + li {
+  margin-top: 6px;
+}
+
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.tech-tag {
+  padding: 5px 10px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #cde3fa;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+
+.tech-note {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.tech-cta {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.tech-cta-note {
+  flex: 1;
+  min-width: 210px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  transition: background-color 0.2s ease;
+}
+
+.cta-btn:hover {
+  background: var(--accent-hover);
+}
+
+/* Адаптив */
+@media (max-width: 960px) {
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tg-window {
+    height: 600px;
+    max-height: 78vh;
+  }
+}
+
+@media (max-width: 720px) {
+  .page-shell {
+    padding: 12px 12px 36px;
+  }
+
+  .top-nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .case-switcher {
+    grid-template-columns: 1fr;
+  }
+
+  .tg-window {
+    height: 560px;
+    max-height: 76vh;
+  }
+
+  .tech-card {
+    padding: 18px;
+  }
+}
