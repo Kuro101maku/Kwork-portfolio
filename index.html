@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuro101maku · Portfolio — Сайты, Telegram-боты, Парсеры</title>
+  <meta
+    name="description"
+    content="Портфолио веб-разработки и автоматизации: продающие сайты и лендинги, Telegram-боты с эмулятором сценариев, парсеры данных с выгрузкой в CSV/JSON."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./hub.css" />
+</head>
+<body>
+  <!-- Фиксированный слой расширяющейся сферы (без горизонтального скролла) -->
+  <div class="ambient-stage" aria-hidden="true">
+    <div id="ambient-sphere" class="ambient-sphere"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <div class="page-shell">
+    <!-- Сквозная шапка -->
+    <header class="site-header">
+      <a class="brand" href="./index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Kuro101maku · Portfolio</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Разделы портфолио">
+        <a class="nav-link is-active" href="./index.html" aria-current="page">Главная</a>
+        <a class="nav-link" href="./sites/index.html">Сайты и лендинги</a>
+        <a class="nav-link" href="./bots/index.html">Telegram-боты</a>
+        <a class="nav-link" href="./parsers/index.html">Парсеры</a>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <!-- Вводный экран -->
+      <section class="hero">
+        <span class="hero-eyebrow">Web · Telegram · Data Automation</span>
+        <h1>Интерактивное портфолио решений для бизнеса</h1>
+        <p class="hero-lead">
+          Наведите на направление, чтобы переключить атмосферу и посмотреть живые демо: 6 концепций сайтов, интерактивный эмулятор Telegram-ботов и стенд парсеров с реальной выгрузкой таблиц.
+        </p>
+      </section>
+
+      <!-- 3 карточки направлений -->
+      <section class="pillars-grid" aria-label="Направления разработки">
+        <!-- 01 · Сайты и лендинги -->
+        <article class="pillar-card" data-pillar="sites" data-theme-target="sites">
+          <div class="pillar-top">
+            <span class="pillar-code">01 / WEB</span>
+            <span class="pillar-rec-badge" hidden>Рекомендуем</span>
+          </div>
+
+          <h2 class="pillar-title">Сайты и лендинги</h2>
+          <p class="pillar-desc">
+            Продуманные посадочные страницы под трафик и брендовые концепции с высокой конверсией в заявку.
+          </p>
+
+          <ul class="pillar-tags" aria-label="Ключевые возможности">
+            <li>6 концепций</li>
+            <li>Адаптив</li>
+            <li>Формы</li>
+          </ul>
+
+          <div class="pillar-actions">
+            <a class="btn-demo stretched-link" href="./sites/index.html">
+              Смотреть демо <span aria-hidden="true">→</span>
+            </a>
+            <!-- При необходимости замените href на прямой URL вашего профиля Kwork -->
+            <a
+              class="btn-kwork"
+              href="https://kwork.ru/"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Обсудить разработку сайта или лендинга на Kwork"
+            >
+              Обсудить на Kwork <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 02 · Telegram-боты -->
+        <article class="pillar-card" data-pillar="bots" data-theme-target="bots">
+          <div class="pillar-top">
+            <span class="pillar-code">02 / BOTS</span>
+            <span class="pillar-rec-badge" hidden>Рекомендуем</span>
+          </div>
+
+          <h2 class="pillar-title">Telegram-боты</h2>
+          <p class="pillar-desc">
+            Боты для приёма заявок, каталогов с корзиной и админ-модерации — протестируйте логику прямо в браузере.
+          </p>
+
+          <ul class="pillar-tags" aria-label="Ключевые возможности">
+            <li>Живой эмулятор</li>
+            <li>Заявки</li>
+            <li>Каталог</li>
+          </ul>
+
+          <div class="pillar-actions">
+            <a class="btn-demo stretched-link" href="./bots/index.html">
+              Смотреть демо <span aria-hidden="true">→</span>
+            </a>
+            <a
+              class="btn-kwork"
+              href="https://kwork.ru/"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Обсудить разработку Telegram-бота на Kwork"
+            >
+              Обсудить на Kwork <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 03 · Парсеры -->
+        <article class="pillar-card" data-pillar="parsers" data-theme-target="parsers">
+          <div class="pillar-top">
+            <span class="pillar-code">03 / PARSERS</span>
+            <span class="pillar-rec-badge" hidden>Рекомендуем</span>
+          </div>
+
+          <h2 class="pillar-title">Парсеры и сбор данных</h2>
+          <p class="pillar-desc">
+            Автоматический сбор прайсов, мониторинг цен конкурентов и очистка баз с экспортом без ручной рутины.
+          </p>
+
+          <ul class="pillar-tags" aria-label="Ключевые возможности">
+            <li>Сбор каталогов</li>
+            <li>Очистка</li>
+            <li>CSV / JSON</li>
+          </ul>
+
+          <div class="pillar-actions">
+            <a class="btn-demo stretched-link" href="./parsers/index.html">
+              Смотреть демо <span aria-hidden="true">→</span>
+            </a>
+            <a
+              class="btn-kwork"
+              href="https://kwork.ru/"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Обсудить разработку парсера данных на Kwork"
+            >
+              Обсудить на Kwork <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+      </section>
+
+      <!-- Мини-подбор формата под задачу -->
+      <section class="matcher-section" aria-labelledby="matcher-heading">
+        <div class="matcher-header">
+          <div>
+            <span class="section-label">Быстрый подбор</span>
+            <h2 id="matcher-heading">Не знаете, с чего начать?</h2>
+            <p class="matcher-sub">
+              Выберите вашу текущую задачу — подскажу оптимальный формат решения и подготовлю готовый текст первого сообщения для Kwork.
+            </p>
+          </div>
+        </div>
+
+        <div id="goal-buttons" class="goal-buttons" role="group" aria-label="Выбор цели бизнеса">
+          <button class="goal-btn" type="button" data-goal="ads" aria-pressed="false">
+            🎯 Нужны клиенты из рекламы
+          </button>
+          <button class="goal-btn" type="button" data-goal="tables" aria-pressed="false">
+            📊 Руками переношу товары/цены в таблицы
+          </button>
+          <button class="goal-btn" type="button" data-goal="leads" aria-pressed="false">
+            💬 Теряю заявки в переписках
+          </button>
+        </div>
+
+        <div id="matcher-result" class="matcher-result" hidden aria-live="polite">
+          <div class="matcher-rec-top">
+            <div>
+              <span id="rec-badge" class="rec-badge">Рекомендуемая связка</span>
+              <h3 id="rec-title" class="rec-title"></h3>
+              <p id="rec-desc" class="rec-desc"></p>
+            </div>
+            <a id="rec-demo-link" class="btn-rec-demo" href="./sites/index.html">
+              Открыть демо →
+            </a>
+          </div>
+
+          <div class="brief-box">
+            <div class="brief-head">
+              <span>Шаблон первого сообщения для Kwork:</span>
+              <button id="copy-brief-btn" class="btn-copy" type="button">
+                📋 Скопировать текст ТЗ для Kwork
+              </button>
+            </div>
+            <pre id="brief-text" class="brief-text"></pre>
+          </div>
+
+          <div class="matcher-footer">
+            <a
+              id="rec-kwork-link"
+              class="btn-kwork-primary"
+              href="https://kwork.ru/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Обсудить эту связку на Kwork ↗
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Блок стека и принципов работы -->
+      <section class="stack-section" aria-label="Стек и принципы работы">
+        <div class="stack-col">
+          <span class="section-label">Технологии</span>
+          <h2>Стек и инструменты</h2>
+          <div class="stack-tags">
+            <span class="stack-tag">HTML5 / CSS3 / Vanilla JS</span>
+            <span class="stack-tag">Python · aiogram 3</span>
+            <span class="stack-tag">BeautifulSoup4 · Playwright · Pandas</span>
+            <span class="stack-tag">SQLite / PostgreSQL</span>
+            <span class="stack-tag">CSV / XLSX / Google Sheets API</span>
+          </div>
+        </div>
+
+        <div class="principles-col">
+          <ul class="principles-list">
+            <li><strong>Чистый код без лишних зависимостей:</strong> быстрая загрузка и понятная структура проекта.</li>
+            <li><strong>Продуманные сценарии:</strong> валидация данных, обработка ошибок и защита от дублей.</li>
+            <li><strong>Готовность к работе:</strong> передаю проект с инструкцией по запуску и настройке.</li>
+          </ul>
+          <a
+            class="btn-kwork-outline"
+            href="https://kwork.ru/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Перейти в профиль Kwork ↗
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./hub.js"></script>
+</body>
+</html>
