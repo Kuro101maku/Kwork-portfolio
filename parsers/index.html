@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Парсеры и сбор данных · Интерактивные кейсы | Kwork Portfolio</title>
+  <meta
+    name="description"
+    content="Интерактивное демо парсеров: сбор каталогов товаров, мониторинг цен конкурентов, очистка баз контактов и выгрузка в CSV/JSON."
+  />
+  <link rel="stylesheet" href="./parsers.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Сквозная навигация между разделами -->
+    <header class="top-nav">
+      <a class="brand" href="../index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Kuro101maku · Portfolio</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Разделы портфолио">
+        <a class="nav-link" href="../index.html">Главная</a>
+        <a class="nav-link" href="../sites/index.html">Сайты и лендинги</a>
+        <a class="nav-link" href="../bots/index.html">Telegram-боты</a>
+        <a class="nav-link is-active" href="./index.html" aria-current="page">Парсеры</a>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <!-- Первый экран (Hero) -->
+      <section class="hero-block">
+        <div class="hero-copy">
+          <span class="eyebrow">Автоматизация сбора данных</span>
+          <h1>Парсинг и сбор данных под задачи бизнеса</h1>
+          <p class="hero-subtitle">
+            Автоматизирую рутинный сбор каталогов, мониторинг цен конкурентов и подготовку чистых баз с выгрузкой в готовые таблицы Excel (CSV), JSON или Google Таблицы.
+          </p>
+        </div>
+
+        <div
+          id="case-switcher"
+          class="case-switcher"
+          role="tablist"
+          aria-label="Выбор сценария парсера"
+        ></div>
+      </section>
+
+      <!-- Интерактивный стенд парсера -->
+      <section class="workbench" aria-label="Интерактивный стенд парсера">
+        <!-- Панель управления запуском -->
+        <div class="control-bar">
+          <div id="options-group" class="options-group" aria-label="Настройки перед запуском"></div>
+
+          <div class="control-actions">
+            <button id="run-btn" class="btn btn-primary" type="button">
+              ▶ Запустить парсер
+            </button>
+            <button id="reset-btn" class="btn btn-secondary" type="button">
+              ↻ Сбросить
+            </button>
+          </div>
+        </div>
+
+        <!-- Прогресс и счётчики -->
+        <div class="status-strip">
+          <div class="progress-wrap">
+            <div class="progress-head">
+              <span id="status-label" class="status-label">Ожидание запуска</span>
+              <span id="progress-percent" class="progress-percent">0%</span>
+            </div>
+            <div
+              class="progress-track"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              id="progress-bar-role"
+            >
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+          </div>
+
+          <div id="metrics-row" class="metrics-row"></div>
+        </div>
+
+        <!-- Рабочая область: Терминал логов + Таблица результатов -->
+        <div class="workbench-split">
+          <!-- Окно терминала / логов -->
+          <div class="panel terminal-panel">
+            <div class="panel-head">
+              <div class="terminal-dots" aria-hidden="true">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-amber"></span>
+                <span class="dot dot-emerald"></span>
+              </div>
+              <span class="panel-title">Консоль парсера · stdout</span>
+            </div>
+            <div id="terminal-logs" class="terminal-logs" aria-live="polite"></div>
+          </div>
+
+          <!-- Окно предпросмотра результатов -->
+          <div class="panel table-panel">
+            <div class="panel-head table-panel-head">
+              <span id="table-title" class="panel-title">Предпросмотр выгрузки</span>
+              <div class="export-actions">
+                <button id="export-csv-btn" class="btn btn-export" type="button" disabled>
+                  ⬇ Скачать .CSV
+                </button>
+                <button id="export-json-btn" class="btn btn-export" type="button" disabled>
+                  ⬇ Скачать .JSON
+                </button>
+              </div>
+            </div>
+
+            <div class="table-scroll-wrap">
+              <table id="results-table" class="results-table">
+                <thead id="results-thead"></thead>
+                <tbody id="results-tbody"></tbody>
+              </table>
+              <div id="table-empty" class="table-empty">
+                Настройте параметры и нажмите «▶ Запустить парсер», чтобы увидеть живой сбор данных.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Описание кейса под стендом -->
+      <section class="case-details" aria-live="polite">
+        <div class="details-head">
+          <span id="case-badge" class="case-badge">01 · Базовый уровень</span>
+          <h2 id="case-title" class="details-title">Парсер каталога товаров и прайсов</h2>
+        </div>
+
+        <div class="details-grid">
+          <article class="detail-card">
+            <h3>Какую задачу бизнеса решает</h3>
+            <p id="case-goal" class="detail-text"></p>
+          </article>
+
+          <article class="detail-card">
+            <h3>Что можно проверить в демо</h3>
+            <ul id="case-features" class="detail-list"></ul>
+          </article>
+
+          <article class="detail-card">
+            <h3>На чём реализуется в бою</h3>
+            <div id="case-stack" class="tech-tags"></div>
+            <p id="case-architecture" class="detail-note"></p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Нижний CTA-блок -->
+      <section class="cta-banner">
+        <div class="cta-copy">
+          <h2>Нужен парсер под ваш источник данных?</h2>
+          <p>
+            Разберём структуру сайта или прайса, настроим регулярный сбор, очистку дублей и выгрузку в удобном формате (CSV, XLSX, JSON, Google Sheets или Telegram-бот).
+          </p>
+        </div>
+        <!-- При необходимости замените href на прямую ссылку вашего профиля или кворка -->
+        <a
+          class="btn btn-cta"
+          href="https://kwork.ru/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Обсудить задачу на Kwork →
+        </a>
+      </section>
+    </main>
+  </div>
+
+  <script src="./scenarios.js"></script>
+  <script src="./engine.js"></script>
+</body>
+</html>
