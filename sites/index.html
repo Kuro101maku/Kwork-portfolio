@@ -1304,6 +1304,57 @@
         stroke-dashoffset: 0 !important;
       }
     }
+    .folio-sections {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.folio-sections__link {
+  position: relative;
+  padding: 4px 2px;
+  color: #6b675f;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.folio-sections__link:hover {
+  color: #1f1e1c;
+}
+
+.folio-sections__link.is-active {
+  color: #1f1e1c;
+  font-weight: 600;
+}
+
+.folio-sections__link.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1.5px;
+  background: #b93829;
+}
+
+.folio-sections__sep {
+  color: rgba(31, 30, 28, 0.25);
+  user-select: none;
+}
+
+@media (max-width: 640px) {
+  .folio-sections {
+    margin-left: 0;
+    gap: 6px;
+    font-size: 10px;
+  }
+}
   </style>
 </head>
 <body>
@@ -1332,12 +1383,12 @@
         FOLIO <b id="folio-now">00 / COVER</b>
       </div>
 
-      <nav class="folio-nav" aria-label="Разделы портфолио">
-  <a class="folio-nav__link" href="../index.html">Главная</a>
-  <span class="folio-nav__sep" aria-hidden="true">/</span>
-  <a class="folio-nav__link is-active" href="./index.html" aria-current="page">Сайты</a>
-  <span class="folio-nav__sep" aria-hidden="true">/</span>
-  <a class="folio-nav__link" href="../bots/index.html">Боты</a>
+      <nav class="folio-sections" aria-label="Разделы портфолио">
+  <a class="folio-sections__link" href="../index.html">Главная</a>
+  <span class="folio-sections__sep" aria-hidden="true">/</span>
+  <a class="folio-sections__link is-active" href="./index.html" aria-current="page">Сайты</a>
+  <span class="folio-sections__sep" aria-hidden="true">/</span>
+  <a class="folio-sections__link" href="../bots/index.html">Боты</a>
 </nav>
 
       <button
